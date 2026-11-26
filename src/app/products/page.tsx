@@ -10,7 +10,7 @@ import BrandHeadline from "@/components/brand/BrandHeadline";
 import { PRODUCTS } from "@/lib/content/products";
 
 export const metadata: Metadata = {
-  title: "Products",
+  title: { absolute: "Our Products: Anril AI Platform & Consumer App | Bloom Matrix" },
   description:
     "Bloom Matrix's own products: Anril, the AI-powered revenue acceleration platform, and a live consumer marketplace app.",
   alternates: { canonical: "/products" },

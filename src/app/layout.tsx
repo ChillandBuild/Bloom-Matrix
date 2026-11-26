@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Bloom Matrix",
   },
   description:
-    "Bloom Matrix is an AI-first software and mobile app development company. We design, build and run custom software, SaaS platforms and AI assistants for businesses that want one long-term technology partner.",
+    "Bloom Matrix is an AI-first software and app development company. We design, build and run custom software, mobile apps, SaaS platforms and AI assistants.",
   openGraph: {
     title: "Bloom Matrix | AI-First Software & App Development Company",
     description:

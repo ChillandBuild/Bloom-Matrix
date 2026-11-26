@@ -12,6 +12,14 @@ Bloom Matrix is a registered business in India (GSTIN 33ABEFB3573A1Z0). We work 
 - Business automation: connect tools and remove manual work in sales, operations and reporting
 - Data and analytics: dashboards that bring a business's numbers into one place
 
+## Service pages
+- [Custom software development](https://www.bloommatrix.in/services/custom-software-development): web applications, business portals, internal systems and APIs built from a client's exact requirements
+- [Mobile app development](https://www.bloommatrix.in/services/mobile-app-development): Android, iOS and web apps, including marketplace and consumer apps with payments
+- [AI development](https://www.bloommatrix.in/services/ai-development): AI assistants, AI agents, voice AI and knowledge systems
+- [SaaS development](https://www.bloommatrix.in/services/saas-development): multi-tenant SaaS platforms with logins, billing and dashboards
+- [Business automation](https://www.bloommatrix.in/services/business-automation): workflow, messaging and CRM automation
+- [Data and analytics](https://www.bloommatrix.in/services/data-analytics): business intelligence and executive dashboards
+
 ## Our products
 - [Anril](https://www.bloommatrix.in/products/anril): AI-powered revenue acceleration platform combining conversational AI on WhatsApp, Instagram and web chat, AI telecalling, CRM, lead management and workflow automation. Website: https://anrilaitech.com
 - Consumer Marketplace App: a live consumer app on Android and the web that connects users with 150+ experts through text and voice messages, with in-app payments. Designed, built and run by Bloom Matrix.
@@ -23,12 +31,21 @@ Bloom Matrix is a registered business in India (GSTIN 33ABEFB3573A1Z0). We work 
 - [About](https://www.bloommatrix.in/about)
 - [Contact](https://www.bloommatrix.in/contact)
 - [Insights (blog)](https://www.bloommatrix.in/insights)
+- [Software development company in Coimbatore, India](https://www.bloommatrix.in/india)
 - [App and software development for UAE businesses](https://www.bloommatrix.in/uae)
 - [Bespoke software development for UK businesses](https://www.bloommatrix.in/uk)
 - [App and software development for Malaysian businesses](https://www.bloommatrix.in/malaysia)
 - [App and software development for Singapore businesses](https://www.bloommatrix.in/singapore)
 
+## Guides
+- [How Much Does App Development Cost in Dubai?](https://www.bloommatrix.in/insights/app-development-cost-dubai)
+- [Bespoke Software vs Off-the-Shelf: How to Choose](https://www.bloommatrix.in/insights/bespoke-vs-off-the-shelf-software)
+- [How to Choose a SaaS Development Company: 8 Questions to Ask](https://www.bloommatrix.in/insights/how-to-choose-a-saas-development-company)
+- [AI Chatbot for WhatsApp: How Businesses Use It](https://www.bloommatrix.in/insights/whatsapp-ai-chatbot-for-business)
+- [How to Build an MVP: A Plain Guide for Founders](https://www.bloommatrix.in/insights/how-to-build-an-mvp)
+
 ## How to work with us
+Most projects take 6 to 16 weeks, depending on scope.
 Projects start with a free discovery call. Each project is quoted after that call, based on scope and timeline, and code ownership is agreed in writing before work starts. We work remotely with clients outside India, with calls and WhatsApp during their business hours.
 
 ## Contact

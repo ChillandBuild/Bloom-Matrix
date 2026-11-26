@@ -9,7 +9,7 @@ import { ABOUT_FAQS } from "@/lib/content/faqs";
 import { GSTIN } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: { absolute: "About Bloom Matrix | AI-First Software Company, Coimbatore" },
   description:
     "Bloom Matrix's founding philosophy, vision, mission, and core values — an AI-first product engineering company built to be a long-term technology partner.",
   alternates: { canonical: "/about" },

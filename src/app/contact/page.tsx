@@ -7,7 +7,7 @@ import WhatsAppButton, { WhatsAppIcon } from "@/components/WhatsAppButton";
 import { ADDRESS_LINE, CONTACT_EMAIL, PHONE_DISPLAY, WHATSAPP_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: { absolute: "Contact Bloom Matrix | Free Discovery Call on WhatsApp" },
   description:
     "Talk to Bloom Matrix on WhatsApp at +91 88072 33844, send an enquiry, or email contact@bloommatrix.in. Coimbatore, Tamil Nadu, India.",
   alternates: { canonical: "/contact" },

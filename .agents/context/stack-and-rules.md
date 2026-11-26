@@ -52,6 +52,18 @@
   per-page lastModified date — bump it when a page's content changes.
 - `FAQAccordion` uses native `<details>` so answers are in server HTML, and
   emits FAQPage JSON-LD itself.
+- SEO structure (2026-11-26): six service landing pages at
+  `/services/<slug>` (copy `src/lib/content/servicePages.ts`, route
+  `src/app/services/[slug]/page.tsx`, Service schema), `/india` (home-market
+  page, `INDIA` in countries.ts), extra posts in
+  `src/lib/content/insightsMore.ts`, RSS at `/insights/feed.xml`. Internal
+  links: `SERVICE_LINKS` in site.ts feeds the footer; home service cards,
+  country-page bullets (`serviceHrefFor`) and posts (`related`) link to the
+  service pages. Organization + WebSite JSON-LD are emitted once in
+  `layout.tsx` with stable `@id`s (`ORG_ID`, `WEBSITE_ID`) that page schema
+  references. Adding a service page or post: also add it to `public/llms.txt`.
+  All service/post copy must come from company-and-brand.md — no invented
+  prices, stats or clients.
 - Every inner page renders `<BreadcrumbJsonLd trail={…} />` (BreadcrumbList
   schema, `src/lib/schema.ts`). New pages must add one.
 - Insights posts are plain data in `src/lib/content/insights.ts` (blocks: p,
