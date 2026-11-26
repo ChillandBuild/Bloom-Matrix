@@ -13,6 +13,8 @@ const initialFormData = {
   description: "",
 };
 
+const BUDGET_RANGES = ["Under $10k / Not sure yet", "$10k-$50k", "$50k-$200k", "$200k+"];
+
 export default function ContactForm() {
   const [formData, setFormData] = useState(initialFormData);
   const [budget, setBudget] = useState("");
@@ -103,9 +105,10 @@ export default function ContactForm() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <label className="text-xs font-medium text-ink/60 ml-1">Full Name</label>
+            <label htmlFor="contact-fullName" className="text-xs font-medium text-ink/60 ml-1">Full Name</label>
             <input
               required
+              id="contact-fullName"
               name="fullName"
               value={formData.fullName}
               onChange={handleInputChange}
@@ -115,8 +118,9 @@ export default function ContactForm() {
             />
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-medium text-ink/60 ml-1">Company</label>
+            <label htmlFor="contact-company" className="text-xs font-medium text-ink/60 ml-1">Company</label>
             <input
+              id="contact-company"
               name="company"
               value={formData.company}
               onChange={handleInputChange}
@@ -129,9 +133,10 @@ export default function ContactForm() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <label className="text-xs font-medium text-ink/60 ml-1">Email Address</label>
+            <label htmlFor="contact-email" className="text-xs font-medium text-ink/60 ml-1">Email Address</label>
             <input
               required
+              id="contact-email"
               name="email"
               value={formData.email}
               onChange={handleInputChange}
@@ -141,21 +146,23 @@ export default function ContactForm() {
             />
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-medium text-ink/60 ml-1">Phone Number</label>
+            <label htmlFor="contact-phone" className="text-xs font-medium text-ink/60 ml-1">Phone Number</label>
             <input
+              id="contact-phone"
               name="phone"
               value={formData.phone}
               onChange={handleInputChange}
               className="w-full bg-cream border border-ink/15 rounded-[2px] px-4 py-3 text-ink transition-all"
-              placeholder="+1 (555) 000-0000"
+              placeholder="+971 50 000 0000"
               type="tel"
             />
           </div>
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-medium text-ink/60 ml-1">Project Type</label>
+          <label htmlFor="contact-projectType" className="text-xs font-medium text-ink/60 ml-1">Project Type</label>
           <select
+            id="contact-projectType"
             name="projectType"
             value={formData.projectType}
             onChange={handleInputChange}
@@ -171,14 +178,21 @@ export default function ContactForm() {
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-medium text-ink/60 ml-1">Budget Range</label>
-          <div className="grid grid-cols-3 gap-2">
-            {["$10k-$50k", "$50k-$200k", "$200k+"].map((range) => (
+          <span id="contact-budget-label" className="block text-xs font-medium text-ink/60 ml-1">
+            Budget Range
+          </span>
+          <div
+            role="group"
+            aria-labelledby="contact-budget-label"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-2"
+          >
+            {BUDGET_RANGES.map((range) => (
               <button
                 key={range}
                 type="button"
+                aria-pressed={budget === range}
                 onClick={() => setBudget(range)}
-                className={`py-2 rounded-[2px] text-xs border transition-all cursor-pointer ${
+                className={`min-h-11 px-2 py-2 rounded-[2px] text-xs border transition-all cursor-pointer ${
                   budget === range
                     ? "border-oxblood bg-oxblood/10 text-oxblood font-bold"
                     : "border-ink/15 text-ink/65 hover:border-oxblood/50"
@@ -191,8 +205,9 @@ export default function ContactForm() {
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-medium text-ink/60 ml-1">Project Description</label>
+          <label htmlFor="contact-description" className="text-xs font-medium text-ink/60 ml-1">Project Description</label>
           <textarea
+            id="contact-description"
             name="description"
             value={formData.description}
             onChange={handleInputChange}
