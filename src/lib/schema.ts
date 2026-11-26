@@ -1,29 +1,95 @@
 import {
   ANRIL_WEBSITE_URL,
   CONTACT_EMAIL,
+  GSTIN,
   LINKEDIN_URL,
-  PHONE_DISPLAY,
+  PHONE_E164,
   SITE_URL,
 } from "@/lib/site";
+
+/** Stable ids so every page's schema points at the same organisation/site. */
+export const ORG_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
+/** Countries we actively serve (each has a landing page). */
+const AREAS_SERVED = ["India", "United Arab Emirates", "United Kingdom", "Malaysia", "Singapore"];
+
+/** Topics the company is an authority on — mirrors the service pages. */
+const KNOWS_ABOUT = [
+  "Custom software development",
+  "Mobile app development",
+  "SaaS development",
+  "AI assistants and AI agents",
+  "Conversational AI",
+  "Business process automation",
+  "Data analytics and dashboards",
+  "Product engineering",
+];
 
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "ProfessionalService"],
+    "@id": ORG_ID,
     name: "Bloom Matrix",
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo-bloom-mark-silver-ink-tile.png`,
+    image: `${SITE_URL}/opengraph-image`,
     email: CONTACT_EMAIL,
-    telephone: PHONE_DISPLAY,
+    telephone: PHONE_E164,
+    taxID: GSTIN,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Coimbatore",
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
     },
+    areaServed: AREAS_SERVED.map((name) => ({ "@type": "Country", name })),
+    knowsAbout: KNOWS_ABOUT,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: PHONE_E164,
+      email: CONTACT_EMAIL,
+      availableLanguage: ["English"],
+      areaServed: AREAS_SERVED,
+    },
+    brand: { "@type": "Brand", name: "Anril", url: ANRIL_WEBSITE_URL },
     sameAs: [LINKEDIN_URL, ANRIL_WEBSITE_URL],
     description:
       "Bloom Matrix is an AI-first software and mobile app development company. We design, build and run custom software, SaaS platforms and AI assistants for businesses that want one long-term technology partner.",
+  };
+}
+
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: "Bloom Matrix",
+    url: SITE_URL,
+    inLanguage: "en",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+/** Service schema for a dedicated service page. */
+export function serviceSchema(service: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_URL}${service.path}#service`,
+    name: service.name,
+    serviceType: service.serviceType,
+    description: service.description,
+    url: `${SITE_URL}${service.path}`,
+    provider: { "@id": ORG_ID },
+    areaServed: AREAS_SERVED.map((name) => ({ "@type": "Country", name })),
   };
 }
 
@@ -36,11 +102,7 @@ export function anrilSoftwareSchema(description: string) {
     operatingSystem: "Web",
     url: ANRIL_WEBSITE_URL,
     description,
-    publisher: {
-      "@type": "Organization",
-      name: "Bloom Matrix",
-      url: SITE_URL,
-    },
+    publisher: { "@id": ORG_ID },
   };
 }
 

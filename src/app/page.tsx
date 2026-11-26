@@ -8,7 +8,6 @@ import GlobalDelivery from "@/components/home/GlobalDelivery";
 import HowWeWork from "@/components/home/HowWeWork";
 import FAQSection from "@/components/home/FAQSection";
 import CTABand from "@/components/CTABand";
-import { jsonLd, organizationSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: { absolute: "Bloom Matrix | AI-First Software & App Development Company" },
@@ -20,7 +19,6 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organizationSchema())} />
       <Hero />
       <PositioningStrip />
       <ValuePropsSticky />

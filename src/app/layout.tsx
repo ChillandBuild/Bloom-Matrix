@@ -4,6 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SITE_URL } from "@/lib/site";
+import { jsonLd, organizationSchema, websiteSchema } from "@/lib/schema";
 import "./globals.css";
 
 const lora = Lora({
@@ -57,6 +58,10 @@ export default function RootLayout({
       className={`${lora.variable} ${inter.variable} h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col bg-cream text-ink font-inter">
+        {/* Organization + WebSite on every page, so each page's own schema
+            (Service, Article, Breadcrumb…) can point at them by @id. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organizationSchema())} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(websiteSchema())} />
         <SiteHeader />
         {children}
         <SiteFooter />

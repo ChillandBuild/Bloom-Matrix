@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import CTABand from "@/components/CTABand";
-import { jsonLd, SITE_URL } from "@/lib/schema";
+import { jsonLd, ORG_ID, SITE_URL, WEBSITE_ID } from "@/lib/schema";
 import FAQAccordion from "@/components/FAQAccordion";
 import PostBlock from "@/components/PostBlock";
 import { formatPostDate, getPost, INSIGHT_POSTS } from "@/lib/content/insights";
@@ -58,7 +58,7 @@ export default async function InsightPostPage({
     description: post.description,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
-    author: { "@type": "Organization", name: post.author, url: SITE_URL },
+    author: { "@type": "Organization", name: post.author, url: SITE_URL, "@id": ORG_ID },
     publisher: {
       "@type": "Organization",
       name: "Bloom Matrix",
@@ -70,6 +70,8 @@ export default async function InsightPostPage({
     },
     image: `${SITE_URL}/opengraph-image`,
     mainEntityOfPage: `${SITE_URL}/insights/${post.slug}`,
+    isPartOf: { "@id": WEBSITE_ID },
+    inLanguage: "en",
   };
 
   return (
