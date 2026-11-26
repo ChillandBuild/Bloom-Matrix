@@ -1,0 +1,38 @@
+# Bloom Matrix
+
+> Bloom Matrix is an AI-first software and mobile app development company based in Coimbatore, Tamil Nadu, India. We design, build and run custom software, mobile apps, SaaS platforms and AI assistants for businesses in India, the UAE, the UK, Malaysia and Singapore. We also build and run our own products, including Anril, an AI-powered revenue acceleration platform.
+
+Bloom Matrix is a registered business in India (GSTIN 33ABEFB3573A1Z0). We work as one long-term technology partner across the whole product lifecycle: Discover, Design, Build, Deploy, Evolve.
+
+## What we do
+- Custom software development: web software built from a client's exact requirements
+- Mobile app development: Android, iOS and web apps, built and kept running after launch
+- AI assistants and agents: answer enquiries on WhatsApp, Instagram and websites 24/7 and qualify leads
+- SaaS platforms: multi-tenant software with logins, billing and dashboards
+- Business automation: connect tools and remove manual work in sales, operations and reporting
+- Data and analytics: dashboards that bring a business's numbers into one place
+
+## Our products
+- [Anril](https://www.bloommatrix.in/products/anril): AI-powered revenue acceleration platform combining conversational AI on WhatsApp, Instagram and web chat, AI telecalling, CRM, lead management and workflow automation. Website: https://anrilaitech.com
+- Consumer Marketplace App: a live consumer app on Android and the web that connects users with 150+ experts through text and voice messages, with in-app payments. Designed, built and run by Bloom Matrix.
+
+## Key pages
+- [Home](https://www.bloommatrix.in/)
+- [Services](https://www.bloommatrix.in/services)
+- [Products](https://www.bloommatrix.in/products)
+- [About](https://www.bloommatrix.in/about)
+- [Contact](https://www.bloommatrix.in/contact)
+- [Insights (blog)](https://www.bloommatrix.in/insights)
+- [App and software development for UAE businesses](https://www.bloommatrix.in/uae)
+- [Bespoke software development for UK businesses](https://www.bloommatrix.in/uk)
+- [App and software development for Malaysian businesses](https://www.bloommatrix.in/malaysia)
+- [App and software development for Singapore businesses](https://www.bloommatrix.in/singapore)
+
+## How to work with us
+Projects start with a free discovery call. Each project is quoted after that call, based on scope and timeline, and code ownership is agreed in writing before work starts. We work remotely with clients outside India, with calls and WhatsApp during their business hours.
+
+## Contact
+- Email: contact@bloommatrix.in
+- WhatsApp: +91 88072 33844
+- Location: Coimbatore, Tamil Nadu, India
+- LinkedIn: https://www.linkedin.com/company/142910910/
