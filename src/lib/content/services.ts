@@ -1,5 +1,9 @@
 export type Service = {
   slug: string;
+  /** The dedicated landing page that goes deeper on this discipline. */
+  href: string;
+  /** Link text for that page. */
+  hrefLabel: string;
   title: string;
   icon: string;
   shortDescription: string;
@@ -10,6 +14,8 @@ export type Service = {
 export const SERVICES: Service[] = [
   {
     slug: "artificial-intelligence",
+    href: "/services/ai-development",
+    hrefLabel: "AI development",
     title: "Artificial Intelligence",
     icon: "neurology",
     shortDescription:
@@ -26,6 +32,8 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "product-engineering",
+    href: "/services/custom-software-development",
+    hrefLabel: "custom software development",
     title: "Product Engineering",
     icon: "engineering",
     shortDescription:
@@ -42,6 +50,8 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "saas-platforms",
+    href: "/services/saas-development",
+    hrefLabel: "SaaS development",
     title: "SaaS Platforms",
     icon: "cloud",
     shortDescription:
@@ -58,6 +68,8 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "business-automation",
+    href: "/services/business-automation",
+    hrefLabel: "business automation",
     title: "Business Automation",
     icon: "bolt",
     shortDescription:
@@ -73,6 +85,8 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "data-analytics",
+    href: "/services/data-analytics",
+    hrefLabel: "data and analytics",
     title: "Data & Analytics",
     icon: "monitoring",
     shortDescription:
@@ -88,6 +102,8 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "consumer-technology",
+    href: "/services/mobile-app-development",
+    hrefLabel: "mobile app development",
     title: "Consumer Technology",
     icon: "devices",
     shortDescription:

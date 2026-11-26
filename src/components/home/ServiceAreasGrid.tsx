@@ -31,7 +31,10 @@ export default function ServiceAreasGrid() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-ink/10">
           {SERVICES.map((service, index) => (
             <Reveal key={service.slug} delay={Math.min(index * 0.08, 0.32)} className="h-full">
-              <div className="bg-cream p-8 hover:bg-ink transition-colors duration-300 h-full group">
+              <Link
+                href={service.href}
+                className="block bg-cream p-8 hover:bg-ink transition-colors duration-300 h-full group"
+              >
                 <span className="font-inter text-xs font-bold tracking-[0.14em] text-oxblood mb-5 block">
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -43,7 +46,7 @@ export default function ServiceAreasGrid() {
                 <p className="font-inter text-sm text-ink/65 leading-relaxed group-hover:text-cream/80 transition-colors duration-300">
                   {service.shortDescription}
                 </p>
-              </div>
+              </Link>
             </Reveal>
           ))}
         </div>

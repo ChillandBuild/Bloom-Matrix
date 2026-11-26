@@ -8,6 +8,7 @@ import {
   GSTIN,
   LINKEDIN_URL,
   PHONE_DISPLAY,
+  SERVICE_LINKS,
   WHATSAPP_URL,
 } from "@/lib/site";
 
@@ -85,6 +86,20 @@ export default function SiteFooter() {
                 key={link.href}
                 href={link.href}
                 className={`${TAP_TARGET} text-cream/70 font-inter text-xs uppercase tracking-wider hover:text-cream transition-colors`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <nav
+            aria-label="Services"
+            className="flex flex-wrap gap-x-5 md:gap-y-2 md:justify-end md:max-w-xl font-inter text-xs"
+          >
+            {SERVICE_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`${TAP_TARGET} text-cream/70 hover:text-cream transition-colors`}
               >
                 {link.label}
               </Link>

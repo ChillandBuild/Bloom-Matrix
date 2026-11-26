@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import FAQAccordion from "@/components/FAQAccordion";
 import CTABand from "@/components/CTABand";
+import Link from "next/link";
 import BrandHeadline from "@/components/brand/BrandHeadline";
 import { SERVICES } from "@/lib/content/services";
 import { SERVICES_FAQS } from "@/lib/content/faqs";
@@ -11,7 +12,7 @@ import { SERVICES_FAQS } from "@/lib/content/faqs";
 export const metadata: Metadata = {
   title: { absolute: "Custom Software & Mobile App Development Services | Bloom Matrix" },
   description:
-    "Custom software development, mobile app development, AI assistants, SaaS platforms, business automation and data analytics from Bloom Matrix, an AI-first software development company.",
+    "Custom software development, mobile app development, AI assistants, SaaS platforms, business automation and data analytics from Bloom Matrix.",
   alternates: { canonical: "/services" },
 };
 
@@ -50,7 +51,7 @@ export default function ServicesPage() {
                   <p className="font-inter text-ink/65 leading-relaxed mb-5 max-w-2xl">
                     {service.longDescription}
                   </p>
-                  <ul className="flex flex-wrap gap-2">
+                  <ul className="flex flex-wrap gap-2 mb-5">
                     {service.capabilities.map((capability) => (
                       <li
                         key={capability}
@@ -60,6 +61,12 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
+                  <Link
+                    href={service.href}
+                    className="font-inter font-semibold text-ink border-b-2 border-platinum pb-0.5 hover:border-oxblood transition-colors"
+                  >
+                    More about {service.hrefLabel} →
+                  </Link>
                 </div>
               </div>
             </Reveal>

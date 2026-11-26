@@ -27,8 +27,19 @@ export const ANRIL_WEBSITE_URL = "https://anrilaitech.com";
 
 /** Country landing pages. Linked from the footer only — never the top menu. */
 export const COUNTRY_PAGES = [
+  { label: "India", href: "/india" },
   { label: "UAE", href: "/uae" },
   { label: "UK", href: "/uk" },
   { label: "Malaysia", href: "/malaysia" },
   { label: "Singapore", href: "/singapore" },
+] as const;
+
+/** Dedicated service pages (copy in src/lib/content/servicePages.ts). */
+export const SERVICE_LINKS = [
+  { label: "Custom Software Development", href: "/services/custom-software-development" },
+  { label: "Mobile App Development", href: "/services/mobile-app-development" },
+  { label: "AI Development", href: "/services/ai-development" },
+  { label: "SaaS Development", href: "/services/saas-development" },
+  { label: "Business Automation", href: "/services/business-automation" },
+  { label: "Data & Analytics", href: "/services/data-analytics" },
 ] as const;

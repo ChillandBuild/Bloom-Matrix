@@ -1,10 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import LogoMark from "@/components/brand/LogoMark";
 import BrandHeadline, { type HeadlineSegment } from "@/components/brand/BrandHeadline";
 
 type PageHeroProps = {
+  /** Parent pages shown as a breadcrumb trail above the eyebrow (after Home). */
+  crumbs?: { label: string; href: string }[];
   eyebrow: string;
   titleSegments: HeadlineSegment[];
   description: string;
@@ -36,6 +39,7 @@ const DOT_MATRIX = {
 } as const;
 
 export default function PageHero({
+  crumbs,
   eyebrow,
   titleSegments,
   description,
@@ -74,6 +78,24 @@ export default function PageHero({
         animate="show"
         className="relative z-10 max-w-7xl mx-auto px-container-margin md:pr-[calc(var(--hero-block-inner)+6%)]"
       >
+        {crumbs && crumbs.length > 0 && (
+          <motion.nav
+            variants={item}
+            aria-label="Breadcrumb"
+            className="font-inter text-xs text-ink/60 mb-4"
+          >
+            <ol className="flex flex-wrap items-center gap-x-2">
+              {[{ label: "Home", href: "/" }, ...crumbs].map((crumb) => (
+                <li key={crumb.href} className="flex items-center gap-x-2">
+                  <Link href={crumb.href} className="underline underline-offset-4 hover:text-ink">
+                    {crumb.label}
+                  </Link>
+                  <span aria-hidden>/</span>
+                </li>
+              ))}
+            </ol>
+          </motion.nav>
+        )}
         <motion.p
           variants={item}
           className="font-inter text-xs uppercase tracking-[0.14em] text-oxblood font-bold mb-4"
