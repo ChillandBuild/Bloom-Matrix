@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Lora, Inter } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { WhatsAppFloat } from "@/components/WhatsAppButton";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 

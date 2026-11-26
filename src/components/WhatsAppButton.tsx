@@ -37,19 +37,3 @@ export default function WhatsAppButton({
     </a>
   );
 }
-
-/** Floating WhatsApp icon pinned to the bottom-right of every page. */
-export function WhatsAppFloat() {
-  return (
-    <a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with Bloom Matrix on WhatsApp"
-      title="Chat on WhatsApp"
-      className="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-[0_6px_20px_rgba(20,20,20,0.25)] hover:scale-105 transition-transform"
-    >
-      <WhatsAppIcon size={30} />
-    </a>
-  );
-}

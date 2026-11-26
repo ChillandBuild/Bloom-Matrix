@@ -207,6 +207,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
+          data-whatsapp-float-avoid
           className="w-full bg-oxblood text-cream py-4 rounded-[2px] font-semibold hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
         >
           {isSubmitting ? (
