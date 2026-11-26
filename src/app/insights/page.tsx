@@ -7,10 +7,13 @@ import CTABand from "@/components/CTABand";
 import { formatPostDate, getSortedPosts } from "@/lib/content/insights";
 
 export const metadata: Metadata = {
-  title: "Insights",
+  title: { absolute: "Insights: Software, App & AI Development Guides | Bloom Matrix" },
   description:
     "Insights from the Bloom Matrix team on custom software development, mobile apps, AI assistants and running software products.",
-  alternates: { canonical: "/insights" },
+  alternates: {
+    canonical: "/insights",
+    types: { "application/rss+xml": "/insights/feed.xml" },
+  },
 };
 
 export default function InsightsPage() {

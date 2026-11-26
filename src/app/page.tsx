@@ -6,13 +6,14 @@ import ServiceAreasGrid from "@/components/home/ServiceAreasGrid";
 import FeaturedProducts from "@/components/home/FeaturedProducts";
 import GlobalDelivery from "@/components/home/GlobalDelivery";
 import HowWeWork from "@/components/home/HowWeWork";
+import LatestInsights from "@/components/home/LatestInsights";
 import FAQSection from "@/components/home/FAQSection";
 import CTABand from "@/components/CTABand";
 
 export const metadata: Metadata = {
   title: { absolute: "Bloom Matrix | AI-First Software & App Development Company" },
   description:
-    "Bloom Matrix is an AI-first software and mobile app development company. We design, build and run custom software, SaaS platforms and AI assistants for businesses that want one long-term technology partner.",
+    "Bloom Matrix is an AI-first software and app development company. We design, build and run custom software, mobile apps, SaaS platforms and AI assistants.",
   alternates: { canonical: "/" },
 };
 
@@ -26,6 +27,7 @@ export default function Home() {
       <FeaturedProducts />
       <GlobalDelivery />
       <HowWeWork />
+      <LatestInsights />
       <FAQSection />
       <CTABand />
     </main>

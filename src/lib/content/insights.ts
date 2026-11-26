@@ -1,5 +1,6 @@
 import type { FAQItem } from "@/lib/schema";
 import { SITE_URL, WHATSAPP_URL } from "@/lib/site";
+import { MORE_POSTS } from "@/lib/content/insightsMore";
 
 /**
  * Insights (blog) posts. Each post gets its own page at /insights/<slug>, is
@@ -31,11 +32,13 @@ export type InsightPost = {
   author: string;
   body: InsightBlock[];
   faqs?: FAQItem[];
+  /** Service or country pages this post should link to at the end. */
+  related?: { label: string; href: string }[];
 };
 
 export const INSIGHTS_AUTHOR = "Bloom Matrix Team";
 
-export const INSIGHT_POSTS: InsightPost[] = [
+const FIRST_POSTS: InsightPost[] = [
   {
     slug: "app-development-cost-dubai",
     title: "How Much Does App Development Cost in Dubai? A Plain Guide for 2026",
@@ -170,6 +173,11 @@ export const INSIGHT_POSTS: InsightPost[] = [
           "Plan for hosting, app store fees, security updates and small improvements, often around 15 to 20 percent of the build cost per year.",
       },
     ],
+    related: [
+      { label: "Mobile app development", href: "/services/mobile-app-development" },
+      { label: "App and software development for UAE businesses", href: "/uae" },
+      { label: "AI development", href: "/services/ai-development" },
+    ],
   },
   {
     slug: "bespoke-vs-off-the-shelf-software",
@@ -295,8 +303,15 @@ export const INSIGHT_POSTS: InsightPost[] = [
           "Yes. Many businesses keep their existing tools and add custom pieces such as portals, dashboards, AI assistants or automation that connects their systems.",
       },
     ],
+    related: [
+      { label: "Custom software development", href: "/services/custom-software-development" },
+      { label: "Bespoke software development for UK businesses", href: "/uk" },
+      { label: "Business automation", href: "/services/business-automation" },
+    ],
   },
 ];
+
+export const INSIGHT_POSTS: InsightPost[] = [...FIRST_POSTS, ...MORE_POSTS];
 
 export function getSortedPosts(): InsightPost[] {
   return [...INSIGHT_POSTS].sort((a, b) => b.date.localeCompare(a.date));
