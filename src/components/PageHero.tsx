@@ -46,7 +46,10 @@ export default function PageHero({
       {/* Block and flowers are desktop-only: at narrow widths they would cover
           the headline rather than sit beside it. */}
       <div
-        className="absolute right-0 top-0 bottom-0 w-[38%] bg-ink hidden md:block"
+        /* Width is --hero-block-inner (globals.css): 38%, widened on large
+           screens so the whole header menu sits on the block. */
+        data-hero-dark-block
+        className="absolute right-0 top-0 bottom-0 w-[var(--hero-block-inner)] bg-ink hidden md:block"
         style={DOT_MATRIX}
         aria-hidden
       />
@@ -69,7 +72,7 @@ export default function PageHero({
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 max-w-7xl mx-auto px-container-margin md:pr-[44%]"
+        className="relative z-10 max-w-7xl mx-auto px-container-margin md:pr-[calc(var(--hero-block-inner)+6%)]"
       >
         <motion.p
           variants={item}

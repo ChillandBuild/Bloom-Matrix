@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import LogoLockup from "@/components/brand/LogoLockup";
 
 const NAV_LINKS = [
@@ -14,6 +15,28 @@ const NAV_LINKS = [
 export default function SiteHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const desktopNavRef = useRef<HTMLDivElement>(null);
+  /* For each desktop link: how many px of it (from its left edge) sit over
+     cream before the hero's dark block begins. The menu is a fixed pixel
+     width but the block is a share of the window, so on narrower desktops the
+     leftmost links hang over the cream side, and one may straddle the seam.
+     Each link is painted Ink up to that point and cream after it, so every
+     letter stays readable at any width. */
+  const [creamPx, setCreamPx] = useState<number[]>([]);
+
+  useEffect(() => {
+    const measure = () => {
+      const block = document.querySelector("[data-hero-dark-block]");
+      const links = desktopNavRef.current?.querySelectorAll("[data-nav-link]");
+      if (!links) return;
+      const edge = block ? block.getBoundingClientRect().left : Infinity;
+      setCreamPx([...links].map((link) => Math.round(edge - link.getBoundingClientRect().left)));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 40);
@@ -46,8 +69,8 @@ export default function SiteHeader() {
           <LogoLockup tone="ink" markSize={26} />
         </Link>
 
-        <div className="hidden md:flex gap-8 items-center">
-          {NAV_LINKS.map((link) => (
+        <div ref={desktopNavRef} className="hidden md:flex gap-8 items-center">
+          {NAV_LINKS.map((link, index) => (
             <Link
               key={link.href}
               href={link.href}
@@ -55,9 +78,19 @@ export default function SiteHeader() {
                  home, Matrix Blue elsewhere — so it needs light text while the
                  header is transparent. Once scrolling swaps in the cream bar it
                  has to flip back to Ink, or it disappears into it. */
-              className={`font-inter font-medium transition-colors ${
-                isScrolled ? "text-ink/70 hover:text-ink" : "text-cream/80 hover:text-cream"
+              data-nav-link
+              className={`font-inter font-medium transition-opacity ${
+                isScrolled
+                  ? "text-ink opacity-70 hover:opacity-100"
+                  : "text-transparent bg-clip-text opacity-85 hover:opacity-100"
               }`}
+              style={
+                isScrolled
+                  ? undefined
+                  : {
+                      backgroundImage: `linear-gradient(to right, var(--color-ink) ${creamPx[index] ?? 0}px, var(--color-cream) ${creamPx[index] ?? 0}px)`,
+                    }
+              }
             >
               {link.label}
             </Link>

@@ -55,3 +55,17 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/*
+ * Width of the dark block on the right of the heroes (home 42%, inner pages
+ * 38% of the section). The header menu needs 8% + 40rem measured from the
+ * right edge, so on screens wide enough for that to stay under 46% the block
+ * grows to exactly that and the whole menu sits on it. On narrower screens
+ * it keeps its designed width (growing there would run into the headline) and
+ * SiteHeader paints each menu word Ink over cream instead.
+ * The `* 999` clamp is a switch: 0 below the threshold, the full extra above.
+ */
+:root {
+  --hero-block-home: calc(42% + clamp(0px, (38% - 40rem) * 999, max(0px, 40rem - 34%)));
+  --hero-block-inner: calc(38% + clamp(0px, (38% - 40rem) * 999, max(0px, 40rem - 30%)));
+}

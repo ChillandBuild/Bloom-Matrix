@@ -88,7 +88,10 @@ export default function Hero() {
       {/* Desktop: a full-height block on the right with the flower straddling
           its edge — half on blue, half on paper — and the headline over it. */}
       <div
-        className="absolute right-0 top-0 bottom-0 w-[42%] bg-ink hidden md:block"
+        /* Width is --hero-block-home (globals.css): 42%, widened on large
+           screens so the whole header menu sits on the block. */
+        data-hero-dark-block
+        className="absolute right-0 top-0 bottom-0 w-[var(--hero-block-home)] bg-ink hidden md:block"
         style={DOT_MATRIX}
         aria-hidden
       />
@@ -111,7 +114,7 @@ export default function Hero() {
         size={MAIN_SIZE}
         tone="silver"
         rotation={isCoarsePointer ? scrollAngle : angle}
-        className="absolute left-[58%] top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:block pointer-events-none z-0 drop-shadow-[0_8px_28px_rgba(20,20,20,0.16)]"
+        className="absolute left-[calc(100%-var(--hero-block-home))] top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:block pointer-events-none z-0 drop-shadow-[0_8px_28px_rgba(20,20,20,0.16)]"
       />
 
       {/* Editorial meta plate: the wordmark set vertically up the right edge
