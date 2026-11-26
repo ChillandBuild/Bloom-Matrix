@@ -5,6 +5,8 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import CTABand from "@/components/CTABand";
 import { jsonLd, SITE_URL } from "@/lib/schema";
+import FAQAccordion from "@/components/FAQAccordion";
+import PostBlock from "@/components/PostBlock";
 import { formatPostDate, getPost, INSIGHT_POSTS } from "@/lib/content/insights";
 
 // Only posts listed in the content file exist; anything else is a 404.
@@ -57,7 +59,16 @@ export default async function InsightPostPage({
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
     author: { "@type": "Organization", name: post.author, url: SITE_URL },
-    publisher: { "@type": "Organization", name: "Bloom Matrix", url: SITE_URL },
+    publisher: {
+      "@type": "Organization",
+      name: "Bloom Matrix",
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/images/logo-bloom-mark-silver-ink-tile.png`,
+      },
+    },
+    image: `${SITE_URL}/opengraph-image`,
     mainEntityOfPage: `${SITE_URL}/insights/${post.slug}`,
   };
 
@@ -77,29 +88,15 @@ export default async function InsightPostPage({
 
       <article className="bg-cream py-20">
         <div className="max-w-3xl mx-auto px-container-margin space-y-6">
-          {post.body.map((block, index) => {
-            if (block.type === "h2") {
-              return (
-                <h2 key={index} className="font-bm-serif text-2xl md:text-3xl text-ink pt-4">
-                  {block.text}
-                </h2>
-              );
-            }
-            if (block.type === "ul") {
-              return (
-                <ul key={index} className="list-disc pl-6 space-y-2 font-inter text-ink/75 leading-relaxed">
-                  {block.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              );
-            }
-            return (
-              <p key={index} className="font-inter text-ink/75 leading-relaxed">
-                {block.text}
-              </p>
-            );
-          })}
+          {post.body.map((block, index) => (
+            <PostBlock key={index} block={block} />
+          ))}
+          {post.faqs && post.faqs.length > 0 && (
+            <section className="pt-4">
+              <h2 className="font-bm-serif text-2xl md:text-3xl text-ink mb-6">FAQ</h2>
+              <FAQAccordion items={post.faqs} />
+            </section>
+          )}
           <p className="font-inter text-sm pt-6 border-t border-ink/10">
             <Link href="/insights" className="text-oxblood font-semibold hover:underline">
               ← All insights
