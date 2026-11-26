@@ -1,10 +1,29 @@
 import type { FAQItem } from "@/lib/schema";
 
+/** Asked on the homepage and on every country page (Nov 2026 brief). */
+export const COMMON_PROJECT_FAQS: FAQItem[] = [
+  {
+    question: "How long does it take to build an app?",
+    answer:
+      "Most projects take 6 to 16 weeks, depending on scope. We share a timeline after the free discovery call.",
+  },
+  {
+    question: "How much does custom software or app development cost?",
+    answer:
+      "Each project is quoted after the discovery call, based on scope and timeline. We share a clear written quote before any work starts.",
+  },
+  {
+    question: "Can you add AI to our existing software?",
+    answer:
+      "Yes. We can add AI assistants, automation and data dashboards to the systems you already use.",
+  },
+];
+
 export const HOME_FAQS: FAQItem[] = [
   {
     question: "Is Bloom Matrix a software development agency or a product company?",
     answer:
-      "Bloom Matrix is a product engineering and technology company, not a freelance development agency or IT service provider. It designs, builds, and continuously evolves proprietary products and SaaS platforms — including Anril — alongside custom enterprise engagements, combining product thinking with long-term engineering ownership.",
+      "Bloom Matrix is an AI-first software and app development company. We build custom software, mobile apps and AI products for clients, and we also build and run our own products, such as Anril.",
   },
   {
     question: "What does Bloom Matrix actually build?",
@@ -26,6 +45,7 @@ export const HOME_FAQS: FAQItem[] = [
     answer:
       "Bloom Matrix originates from Coimbatore, Tamil Nadu, India, and operates as a globally-oriented AI-first technology company.",
   },
+  ...COMMON_PROJECT_FAQS,
 ];
 
 export const SERVICES_FAQS: FAQItem[] = [

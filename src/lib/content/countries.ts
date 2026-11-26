@@ -1,4 +1,5 @@
 import type { FAQItem } from "@/lib/schema";
+import { COMMON_PROJECT_FAQS } from "@/lib/content/faqs";
 
 /**
  * Country landing pages (/uae, /uk, /malaysia, /singapore). Copy and keyword
@@ -64,6 +65,7 @@ function countryFaqs(place: string, hoursLabel: string): FAQItem[] {
       question: "Who owns the code?",
       answer: "Ownership is agreed in writing in the project agreement before work starts.",
     },
+    ...COMMON_PROJECT_FAQS,
   ];
 }
 
