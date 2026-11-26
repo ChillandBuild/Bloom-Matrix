@@ -57,15 +57,28 @@ body {
 }
 
 /*
- * Width of the dark block on the right of the heroes (home 42%, inner pages
- * 38% of the section). The header menu needs 8% + 40rem measured from the
- * right edge, so on screens wide enough for that to stay under 46% the block
- * grows to exactly that and the whole menu sits on it. On narrower screens
- * it keeps its designed width (growing there would run into the headline) and
- * SiteHeader paints each menu word Ink over cream instead.
- * The `* 999` clamp is a switch: 0 below the threshold, the full extra above.
+ * Width of the dark block on the right of the heroes: 42% of the section on
+ * the homepage, 38% on inner pages, and never narrower than the header menu.
+ * --menu-fit is the menu's footprint measured from the right edge (the
+ * header's 8% + 1.5rem padding, the links and Contact button, and a margin),
+ * so every menu word always sits on the block. The menu is compact from
+ * 1024px and full size from 1280px; below 1024px the header shows the
+ * hamburger instead, so the block keeps its designed width there.
+ * If you add or rename a menu item, re-measure and update --menu-fit.
  */
 :root {
-  --hero-block-home: calc(42% + clamp(0px, (38% - 40rem) * 999, max(0px, 40rem - 34%)));
-  --hero-block-inner: calc(38% + clamp(0px, (38% - 40rem) * 999, max(0px, 40rem - 30%)));
+  --hero-block-home: 42%;
+  --hero-block-inner: 38%;
+}
+@media (min-width: 1024px) {
+  :root {
+    --menu-fit: calc(8% + 27.5rem);
+    --hero-block-home: max(42%, var(--menu-fit));
+    --hero-block-inner: max(38%, var(--menu-fit));
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --menu-fit: calc(8% + 33rem);
+  }
 }

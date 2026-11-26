@@ -148,7 +148,7 @@ export default function Hero() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 w-full max-w-3xl mx-auto md:mx-0 md:ml-[8%] px-container-margin flex flex-col items-start pb-[40vh] md:pb-0"
+        className="relative z-10 w-full max-w-3xl md:max-w-[min(48rem,calc(92%-var(--hero-block-home)))] mx-auto md:mx-0 md:ml-[8%] px-container-margin flex flex-col items-start pb-[40vh] md:pb-0"
       >
         <motion.span
           variants={item}

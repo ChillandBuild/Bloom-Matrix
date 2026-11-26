@@ -69,7 +69,7 @@ export default function SiteHeader() {
           <LogoLockup tone="ink" markSize={26} />
         </Link>
 
-        <div ref={desktopNavRef} className="hidden md:flex gap-8 items-center">
+        <div ref={desktopNavRef} className="hidden lg:flex gap-5 xl:gap-8 items-center text-sm xl:text-base">
           {NAV_LINKS.map((link, index) => (
             <Link
               key={link.href}
@@ -99,7 +99,7 @@ export default function SiteHeader() {
             href="/contact"
             /* The button carries its own ground, so it only needs a border once
                it is Ink-on-Ink against the block. */
-            className={`bg-ink text-cream font-inter font-semibold px-5 py-2.5 rounded-[2px] hover:opacity-90 active:scale-95 transition-all ${
+            className={`bg-ink text-cream font-inter font-semibold px-4 xl:px-5 py-2.5 rounded-[2px] hover:opacity-90 active:scale-95 transition-all ${
               isScrolled ? "" : "ring-1 ring-cream/25"
             }`}
           >
@@ -108,7 +108,9 @@ export default function SiteHeader() {
         </div>
 
         <button
-          className="md:hidden text-ink p-2"
+          /* 768-1023px: the hero's dark block is showing but the full menu
+             would not fit on it, so the hamburger stays and turns cream. */
+          className={`lg:hidden p-2 text-ink ${isScrolled || isMobileMenuOpen ? "" : "md:text-cream"}`}
           onClick={() => setIsMobileMenuOpen((open) => !open)}
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
         >
@@ -132,7 +134,7 @@ export default function SiteHeader() {
       </nav>
 
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-cream border-b border-ink/10 flex flex-col items-center py-6 gap-6">
+        <div className="lg:hidden absolute top-full left-0 w-full bg-cream border-b border-ink/10 flex flex-col items-center py-6 gap-6">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
