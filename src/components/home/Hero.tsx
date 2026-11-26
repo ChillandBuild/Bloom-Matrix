@@ -151,7 +151,7 @@ export default function Hero() {
           variants={item}
           className="font-inter text-xs uppercase tracking-[0.14em] text-oxblood font-bold mb-5"
         >
-          AI-first product engineering
+          AI-first software &amp; app development
         </motion.span>
 
         <motion.div variants={item}>
