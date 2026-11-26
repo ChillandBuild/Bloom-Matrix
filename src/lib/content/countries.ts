@@ -11,6 +11,8 @@ export type CountryBullet = { title: string; body: string };
 
 export type CountryPage = {
   slug: string;
+  /** Name of this page in the breadcrumb trail (Home > …). */
+  breadcrumb: string;
   /** Short eyebrow above the H1. */
   eyebrow: string;
   title: string;
@@ -67,6 +69,7 @@ function countryFaqs(place: string, hoursLabel: string): FAQItem[] {
 
 export const UAE: CountryPage = {
   slug: "uae",
+  breadcrumb: "UAE",
   eyebrow: "Dubai · UAE",
   title: "App & Software Development Company in Dubai, UAE | Bloom Matrix",
   metaDescription:
@@ -95,6 +98,7 @@ export const UAE: CountryPage = {
 
 export const UK: CountryPage = {
   slug: "uk",
+  breadcrumb: "UK",
   eyebrow: "United Kingdom",
   title: "Bespoke Software & App Development Company for UK Businesses | Bloom Matrix",
   metaDescription:
@@ -126,6 +130,7 @@ export const UK: CountryPage = {
 
 export const MALAYSIA: CountryPage = {
   slug: "malaysia",
+  breadcrumb: "Malaysia",
   eyebrow: "Malaysia",
   title: "Mobile App Developer & Software Development Company in Malaysia | Bloom Matrix",
   metaDescription:
@@ -150,6 +155,7 @@ export const MALAYSIA: CountryPage = {
 
 export const SINGAPORE: CountryPage = {
   slug: "singapore",
+  breadcrumb: "Singapore",
   eyebrow: "Singapore",
   title: "App Developer & Custom Software Development in Singapore | Bloom Matrix",
   metaDescription:

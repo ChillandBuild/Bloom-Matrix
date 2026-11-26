@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import LegalDocument, { type LegalSection } from "@/components/LegalDocument";
@@ -57,6 +58,7 @@ const SECTIONS: LegalSection[] = [
 export default function PrivacyPage() {
   return (
     <main>
+      <BreadcrumbJsonLd trail={[{ name: "Privacy Policy", path: "/privacy" }]} />
       <PageHero
         eyebrow="Legal"
         titleSegments={[{ text: "Privacy Policy" }]}

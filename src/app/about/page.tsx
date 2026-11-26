@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
@@ -62,6 +63,7 @@ const CORE_PHILOSOPHY = [
 export default function AboutPage() {
   return (
     <main>
+      <BreadcrumbJsonLd trail={[{ name: "About", path: "/about" }]} />
       <PageHero
         eyebrow="About Bloom Matrix"
         titleSegments={[

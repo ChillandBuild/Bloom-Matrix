@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -71,6 +72,7 @@ const SECTIONS: LegalSection[] = [
 export default function TermsPage() {
   return (
     <main>
+      <BreadcrumbJsonLd trail={[{ name: "Terms of Use", path: "/terms" }]} />
       <PageHero
         eyebrow="Legal"
         titleSegments={[{ text: "Terms of Use" }]}

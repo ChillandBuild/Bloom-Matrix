@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -40,6 +41,7 @@ export default function CountryLandingPage({ page }: { page: CountryPage }) {
 
   return (
     <main>
+      <BreadcrumbJsonLd trail={[{ name: page.breadcrumb, path: `/${page.slug}` }]} />
       <PageHero
         eyebrow={page.eyebrow}
         titleSegments={[{ text: page.h1 }]}

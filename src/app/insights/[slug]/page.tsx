@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -62,6 +63,10 @@ export default async function InsightPostPage({
 
   return (
     <main>
+      <BreadcrumbJsonLd trail={[
+          { name: "Insights", path: "/insights" },
+          { name: post.title, path: `/insights/${post.slug}` },
+        ]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(articleSchema)} />
       <PageHero
         eyebrow={`Insights · ${formatPostDate(post.date)} · ${post.author}`}

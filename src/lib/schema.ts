@@ -61,6 +61,23 @@ export function faqPageSchema(items: FAQItem[]) {
   };
 }
 
+export type Crumb = { name: string; path: string };
+
+/** BreadcrumbList for an inner page. Pass the trail after Home, e.g.
+ *  [{ name: "Products", path: "/products" }, { name: "Anril", path: "/products/anril" }]. */
+export function breadcrumbSchema(trail: Crumb[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...trail].map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: `${SITE_URL}${crumb.path === "/" ? "" : crumb.path}`,
+    })),
+  };
+}
+
 /** Renders any schema object as a JSON-LD script tag. `<` is escaped so text
  *  content can never close the script element early. */
 export function jsonLd(data: unknown) {

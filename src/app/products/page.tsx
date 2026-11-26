@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <main>
+      <BreadcrumbJsonLd trail={[{ name: "Products", path: "/products" }]} />
       <PageHero
         eyebrow="Products"
         titleSegments={[

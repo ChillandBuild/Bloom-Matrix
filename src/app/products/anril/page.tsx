@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
@@ -20,6 +21,10 @@ export const metadata: Metadata = {
 export default function AnrilPage() {
   return (
     <main>
+      <BreadcrumbJsonLd trail={[
+          { name: "Products", path: "/products" },
+          { name: "Anril", path: "/products/anril" },
+        ]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(anrilSoftwareSchema(ANRIL.description))} />
       <PageHero
         eyebrow="Flagship Product"
