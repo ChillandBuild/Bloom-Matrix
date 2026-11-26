@@ -52,6 +52,23 @@
   per-page lastModified date — bump it when a page's content changes.
 - `FAQAccordion` uses native `<details>` so answers are in server HTML, and
   emits FAQPage JSON-LD itself.
+- Every inner page renders `<BreadcrumbJsonLd trail={…} />` (BreadcrumbList
+  schema, `src/lib/schema.ts`). New pages must add one.
+- Insights posts are plain data in `src/lib/content/insights.ts` (blocks: p,
+  h2, h3, ul, ol, table; inline `**bold**` and `[text](url)` via
+  `InlineText`; optional `faqs` → FAQPage schema). Rendered by `PostBlock`.
+- IndexNow: `scripts/indexnow.mjs` runs as `postbuild` on Vercel production
+  builds only. It diffs the built sitemap against the live one and submits
+  new/changed URLs, so a sitemap date bump is what notifies Bing. Key file:
+  `public/ab10a25aca52fbb9c742ae17198ed6e4.txt` (public by design; do not
+  delete or rename). `node scripts/indexnow.mjs --all` resubmits everything.
+- `public/llms.txt` is supplied by the team; keep it in sync when pages or
+  company facts change. `src/app/robots.ts` must stay open to all crawlers,
+  AI crawlers included (owner's explicit instruction, 2026-11-26).
+- `WhatsAppFloat` (own client component) hides on phones while any element
+  with `data-whatsapp-float-avoid` is on screen (contact submit button).
+- `ValuePropsSticky` is a pinned scroll-through from `md` up only; on phones
+  it is a plain stacked list (pinning cropped the first prop).
 - `src/components/SiteHeader.tsx` / `SiteFooter.tsx` — shared chrome.
 - `src/components/brand/` — the brand primitives. `BrandFlower` is the single
   source of the flower (the "one-flower rule"); `LogoMark` (Cutout tile),
