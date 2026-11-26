@@ -91,6 +91,28 @@ function Glyph({
   );
 }
 
+/**
+ * Joins neighbouring unmarked letters into one text run, so only the marked
+ * o/i/j glyphs get their own element. One element per letter bloated the HTML
+ * and split words into single characters for any crawler that reads raw
+ * markup instead of rendering it.
+ */
+function groupRuns(tokens: HeadlineToken[], seeded: boolean): (string | HeadlineToken)[] {
+  const runs: (string | HeadlineToken)[] = [];
+  let text = "";
+  for (const token of tokens) {
+    if (seeded && token.kind !== "plain") {
+      if (text) runs.push(text);
+      text = "";
+      runs.push(token);
+    } else {
+      text += token.ch;
+    }
+  }
+  if (text) runs.push(text);
+  return runs;
+}
+
 export default function BrandHeadline({
   as = "h2",
   segments,
@@ -114,9 +136,13 @@ export default function BrandHeadline({
             <span key={pi}>{part}</span>
           ) : (
             <span key={pi} className="whitespace-nowrap">
-              {tokenizeHeadline(part).map((tk, i) => (
-                <Glyph key={i} token={tk} seeded={seeded} italic={seg.emphasis === true} />
-              ))}
+              {groupRuns(tokenizeHeadline(part), seeded).map((run, i) =>
+                typeof run === "string" ? (
+                  run
+                ) : (
+                  <Glyph key={i} token={run} seeded={seeded} italic={seg.emphasis === true} />
+                )
+              )}
             </span>
           )
         );
