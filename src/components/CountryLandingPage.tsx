@@ -6,7 +6,8 @@ import Reveal from "@/components/Reveal";
 import FAQAccordion from "@/components/FAQAccordion";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BrandHeadline from "@/components/brand/BrandHeadline";
-import type { CountryPage } from "@/lib/content/countries";
+import { serviceHrefFor, type CountryPage } from "@/lib/content/countries";
+import { getSortedPosts } from "@/lib/content/insights";
 
 const EYEBROW = "font-inter text-xs uppercase tracking-[0.14em] text-oxblood font-bold";
 
@@ -19,6 +20,7 @@ export function countryMetadata(page: CountryPage): Metadata {
       title: page.title,
       description: page.metaDescription,
       url: `/${page.slug}`,
+      images: ["/opengraph-image"],
     },
   };
 }
@@ -69,9 +71,13 @@ export default function CountryLandingPage({ page }: { page: CountryPage }) {
                       {`0${index + 1}`}
                     </span>
                     <p className="font-inter text-ink/65 leading-relaxed max-w-3xl">
-                      <strong className="font-bm-serif font-normal text-xl text-ink">
-                        {bullet.title}:
-                      </strong>{" "}
+                      <Link
+                        href={serviceHrefFor(bullet.title)}
+                        className="font-bm-serif text-xl text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-oxblood"
+                      >
+                        {bullet.title}
+                      </Link>
+                      {": "}
                       {bullet.body}
                     </p>
                   </div>
@@ -116,6 +122,24 @@ export default function CountryLandingPage({ page }: { page: CountryPage }) {
           <Reveal delay={0.1}>
             <FAQAccordion items={page.faqs} />
           </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-cream py-16 border-t border-ink/10">
+        <div className="max-w-3xl mx-auto px-container-margin">
+          <h2 className="font-bm-serif text-2xl text-ink mb-4">Guides from our team</h2>
+          <ul className="space-y-2 font-inter text-ink/70 leading-relaxed">
+            {getSortedPosts().map((post) => (
+              <li key={post.slug}>
+                <Link
+                  href={`/insights/${post.slug}`}
+                  className="text-oxblood font-semibold underline underline-offset-4 hover:no-underline"
+                >
+                  {post.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

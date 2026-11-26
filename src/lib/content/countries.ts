@@ -69,6 +69,72 @@ function countryFaqs(place: string, hoursLabel: string): FAQItem[] {
   ];
 }
 
+/** Which dedicated service page a "what we build" bullet should link to. */
+export function serviceHrefFor(bulletTitle: string): string {
+  const title = bulletTitle.toLowerCase();
+  if (title.includes("ai ")) return "/services/ai-development";
+  if (title.includes("saas")) return "/services/saas-development";
+  if (title.includes("automation")) return "/services/business-automation";
+  if (title.includes("data")) return "/services/data-analytics";
+  if (title.includes("app")) return "/services/mobile-app-development";
+  return "/services/custom-software-development";
+}
+
+/** Home market. We are based here, so the FAQ differs from the other pages. */
+export const INDIA: CountryPage = {
+  slug: "india",
+  breadcrumb: "India",
+  eyebrow: "Coimbatore · India",
+  title: "Software Development Company in Coimbatore, India | Bloom Matrix",
+  metaDescription:
+    "AI-first software and app development company in Coimbatore, India. Custom software, mobile apps, SaaS platforms and AI assistants. Talk to us on WhatsApp.",
+  h1: "Software and app development company in Coimbatore, India.",
+  intro:
+    "Bloom Matrix is an AI-first software and app development company based in Coimbatore, Tamil Nadu. We design, build and run custom software, mobile apps, SaaS platforms and AI assistants, and we stay on as the long-term technology partner for businesses in Coimbatore and across India.",
+  buildHeading: "What we build for Indian businesses",
+  buildLead:
+    "As a custom software development company in Coimbatore, we take on the whole build, from first idea to launch and after:",
+  build: [
+    {
+      title: "Custom software development",
+      body: "web software, business portals and internal systems built from your exact requirements.",
+    },
+    { title: "Mobile and web app development", body: APPS_BODY },
+    {
+      title: "AI assistants and agents",
+      body: `AI chatbots that ${AI_ASSISTANTS_BODY}`,
+    },
+    SAAS,
+    AUTOMATION,
+    DATA,
+  ],
+  workingHours:
+    "We work Indian Standard Time, the same as you, and we are on calls and WhatsApp through the working day.",
+  faqHeading: "Questions from businesses in India",
+  faqs: [
+    {
+      question: "Where is Bloom Matrix based?",
+      answer:
+        "Bloom Matrix is based in Coimbatore, Tamil Nadu, India, and is a registered business in India.",
+    },
+    {
+      question: "Do you take on projects outside Coimbatore?",
+      answer:
+        "Yes. We take on projects for businesses anywhere in India and in other countries, working over calls and WhatsApp during your business hours.",
+    },
+    {
+      question: "How do we start?",
+      answer:
+        "Message us on WhatsApp or fill in the contact form. We begin with a free discovery call to understand what you need.",
+    },
+    {
+      question: "Who owns the code?",
+      answer: "Ownership is agreed in writing in the project agreement before work starts.",
+    },
+    ...COMMON_PROJECT_FAQS,
+  ],
+};
+
 export const UAE: CountryPage = {
   slug: "uae",
   breadcrumb: "UAE",
