@@ -14,6 +14,8 @@ const PAGES = [
   { name: "privacy", path: "/privacy" },
   { name: "terms", path: "/terms" },
   { name: "insights", path: "/insights" },
+  { name: "post-app-cost-dubai", path: "/insights/app-development-cost-dubai" },
+  { name: "post-bespoke", path: "/insights/bespoke-vs-off-the-shelf-software" },
 ];
 
 for (const page_ of PAGES) {
