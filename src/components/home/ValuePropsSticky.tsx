@@ -38,19 +38,19 @@ export default function ValuePropsSticky() {
   });
 
   return (
-    <section
-      ref={containerRef}
-      className="relative bg-ink"
-      style={{ height: `${VALUE_PROPS.length * 100}vh` }}
-    >
-      <div className="sticky top-0 h-screen flex items-center overflow-hidden">
+    /* The pinned scroll-through is desktop-only. On a phone the four props plus
+       the visual are taller than the screen, so pinning them cropped the first
+       prop off the top; there they are a plain stacked list instead. */
+    <section ref={containerRef} className="relative bg-ink md:h-[400vh]">
+      <div className="py-20 md:py-0 md:sticky md:top-0 md:h-screen flex items-center md:overflow-hidden">
         <div className="max-w-7xl mx-auto px-container-margin w-full grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-14">
             {VALUE_PROPS.map((prop, index) => (
               <div
                 key={prop.title}
-                className="transition-opacity duration-300"
-                style={{ opacity: activeIndex === index ? 1 : 0.3 }}
+                className={`transition-opacity duration-300 ${
+                  activeIndex === index ? "" : "md:opacity-30"
+                }`}
               >
                 <BrandHeadline
                   as="h2"
@@ -64,7 +64,7 @@ export default function ValuePropsSticky() {
 
           {/* Pinned visual: the brand mark itself, silver on Ink, turning a
               notch further per prop. */}
-          <div className="relative h-[360px] bg-ink overflow-hidden flex items-center justify-center">
+          <div className="relative h-[360px] bg-ink overflow-hidden hidden md:flex items-center justify-center">
             <span className="absolute top-6 left-7 font-inter text-xs font-bold tracking-[0.14em] text-cream/60">
               {`0${activeIndex + 1} / 0${VALUE_PROPS.length}`}
             </span>
