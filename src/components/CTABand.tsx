@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import BrandHeadline, { type HeadlineSegment } from "@/components/brand/BrandHeadline";
 
 type CTALink = {
@@ -42,7 +43,8 @@ export default function CTABand({
             className="text-4xl md:text-5xl text-cream mb-6"
           />
           <p className="font-inter text-cream/70 mb-10 max-w-xl mx-auto">{description}</p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-4">
+            <WhatsAppButton className="px-8 py-4" />
             <Link href="/contact" className={BUTTON_CLASS}>
               Start a project
             </Link>
