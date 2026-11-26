@@ -121,7 +121,7 @@ export default function HowWeWork() {
                       className={`relative z-10 shrink-0 w-9 h-9 rounded-full border flex items-center justify-center font-inter text-[11px] font-bold transition-colors duration-300 ${
                         isReached
                           ? "bg-oxblood border-transparent text-cream"
-                          : "bg-cream border-ink/15 text-ink/50"
+                          : "bg-cream border-ink/25 text-ink/70"
                       }`}
                     >
                       {s.step}
@@ -129,7 +129,7 @@ export default function HowWeWork() {
                     <div className="pt-1.5">
                       <div
                         className="transition-opacity duration-300"
-                        style={{ opacity: isActive ? 1 : 0.4 }}
+                        style={{ opacity: isActive ? 1 : 0.6 }}
                       >
                         <BrandHeadline
                           as="h3"
