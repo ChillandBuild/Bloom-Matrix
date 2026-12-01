@@ -24,7 +24,7 @@ const PAGES: { path: string; lastModified: string; priority: number }[] = [
   { path: "/uk", lastModified: "2026-11-26", priority: 0.8 },
   { path: "/malaysia", lastModified: "2026-11-26", priority: 0.8 },
   { path: "/singapore", lastModified: "2026-11-26", priority: 0.8 },
-  { path: "/insights", lastModified: "2026-11-26", priority: 0.6 },
+  { path: "/insights", lastModified: "2026-12-01", priority: 0.6 },
   { path: "/privacy", lastModified: "2026-11-04", priority: 0.3 },
   { path: "/terms", lastModified: "2026-11-04", priority: 0.3 },
 ];
