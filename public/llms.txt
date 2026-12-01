@@ -2,7 +2,7 @@
 
 > Bloom Matrix is an AI-first software and mobile app development company based in Coimbatore, Tamil Nadu, India. We design, build and run custom software, mobile apps, SaaS platforms and AI assistants for businesses in India, the UAE, the UK, Malaysia and Singapore. We also build and run our own products, including Anril, an AI-powered revenue acceleration platform.
 
-Bloom Matrix is a registered business in India (GSTIN 33ABEFB3573A1Z0). We work as one long-term technology partner across the whole product lifecycle: Discover, Design, Build, Deploy, Evolve.
+Bloom Matrix is a registered business in India (GSTIN 33ABEFB3573A1Z0). Bloom Matrix (bloommatrix.in) is an independent company and is not connected to other businesses with similar names, such as Bloomatrix Infotech or Bloom IT Services. We work as one long-term technology partner across the whole product lifecycle: Discover, Design, Build, Deploy, Evolve.
 
 ## What we do
 - Custom software development: web software built from a client's exact requirements
