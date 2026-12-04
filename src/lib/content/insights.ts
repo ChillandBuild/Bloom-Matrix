@@ -181,10 +181,11 @@ const FIRST_POSTS: InsightPost[] = [
   },
   {
     slug: "bespoke-vs-off-the-shelf-software",
-    title: "Bespoke Software vs Off-the-Shelf: How to Choose (A Guide for UK Businesses)",
+    title: "Bespoke Software vs Off-the-Shelf Software: Pros, Cons and How to Choose",
     description:
       "Should you build bespoke software or buy an off-the-shelf tool? A plain guide for UK businesses on cost, fit, ownership and when custom software development is worth it.",
     date: "2026-11-26",
+    updated: "2026-12-04",
     author: INSIGHTS_AUTHOR,
     body: [
       {
