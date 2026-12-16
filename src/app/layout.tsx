@@ -3,6 +3,7 @@ import { Lora, Inter } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import ChatWidget from "@/components/ChatWidget";
 import { SITE_URL } from "@/lib/site";
 import { jsonLd, organizationSchema, websiteSchema } from "@/lib/schema";
 import "./globals.css";
@@ -66,6 +67,8 @@ export default function RootLayout({
         {children}
         <SiteFooter />
         <WhatsAppFloat />
+        {/* Shown only once Anril is configured (see src/app/api/chat/route.ts). */}
+        {process.env.ANRIL_COMPANION_KEY && process.env.ANRIL_COMPANION_ID ? <ChatWidget /> : null}
       </body>
     </html>
   );

@@ -21,6 +21,7 @@
 - Hosting: Vercel (`vercel.json`), `npm run dev|build|start` map to
   `next dev|build|start`.
 - No backend/DB in this repo — it's a marketing landing page + a contact form
+  + a website chat assistant (`/api/chat`, answered by Anril)
   (`src/components/ContactForm.tsx`) and an external product (Anril) linked in.
 
 ## Hard Invariants
@@ -92,6 +93,19 @@
   if Resend rejects it (unverified sender domain). Env: `RESEND_API_KEY`,
   optional `CONTACT_FROM_EMAIL` (needs bloommatrix.in verified in Resend),
   optional `CONTACT_RECIPIENT`.
+- Website chat (2026-12-16): `src/components/ChatWidget.tsx` (floats above
+  the WhatsApp icon; full screen on phones) → `src/app/api/chat/route.ts` →
+  Anril's server-to-server `POST {ANRIL_API_BASE}/api/v1/companion/chat`
+  with `Authorization: Bearer ANRIL_COMPANION_KEY`. Answers come from the
+  Anril character (Agents → Characters) linked to the Bloom Matrix document
+  collection. Env: `ANRIL_COMPANION_KEY` (acs_live_…, server only — never
+  NEXT_PUBLIC), `ANRIL_COMPANION_ID`, optional `ANRIL_API_BASE` (default
+  https://api.anrilaitech.com). `layout.tsx` renders the widget only when
+  both are set. Chose server-to-server over Anril's iframe widget so no
+  signed pass ever reaches the browser (nothing to copy onto other sites).
+  Anril has no daily cap for client keys, so the route brakes per IP
+  (8/min, 60/day, in-memory per instance). Pure logic + tests: `src/lib/chat.ts`.
+  Float-avoid logic shared via `src/hooks/useFloatAvoid.ts`.
 - `src/app/icon.tsx` / `src/app/opengraph-image.tsx` — generated favicon and OG
   card. Both draw the flower unrotated and rotate via CSS: the OG renderer
   ignores SVG group transforms, and it cannot parse variable fonts (hence the
