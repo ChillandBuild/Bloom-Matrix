@@ -78,7 +78,15 @@
   company facts change. `src/app/robots.ts` must stay open to all crawlers,
   AI crawlers included (owner's explicit instruction, 2026-11-26).
 - `WhatsAppFloat` (own client component) hides on phones while any element
-  with `data-whatsapp-float-avoid` is on screen (contact submit button).
+  with `data-whatsapp-float-avoid` is on screen (contact submit button). The
+  logic is the exported `useFloatCovering()` hook, shared with `AnrilChat`.
+- Website chat box (2026-12-16): `src/components/AnrilChat.tsx` (mounted in
+  `layout.tsx`, launcher bottom-left) loads Anril Agents' widget
+  `https://www.anrilaitech.com/companion-widget.js`; `/api/chat-pass`
+  (`src/app/api/chat-pass/route.ts`, signing in `src/lib/anrilPass.ts`) signs
+  an anonymous visitor id kept in the httpOnly `bm_chat_visitor` cookie.
+  Env vars (Vercel): `ANRIL_COMPANION_KEY` (acs_live_…, server only — never
+  NEXT_PUBLIC) and `ANRIL_COMPANION_ID`. Unset → route 503s, no bubble.
 - `ValuePropsSticky` is a pinned scroll-through from `md` up only; on phones
   it is a plain stacked list (pinning cropped the first prop).
 - `src/components/SiteHeader.tsx` / `SiteFooter.tsx` — shared chrome.

@@ -37,3 +37,19 @@ later redeployed at its root with anrilaitech.com as canonical, so the proxy
 404'd. The Anril product page's "Open Anril" CTA links straight to
 `https://www.anrilaitech.com/login` with a plain `<a>`, and "Visit Anril
 website" buttons (`VisitAnrilButton`) open anrilaitech.com in a new tab.
+
+## Anril chat box — load-bearing details
+- Signing must match Anril's `backend/app/companion/keys.py` exactly:
+  `hmac_sha256_hex(sha256_hex(key), f"{exp}.{user_id}")`. The unit test pins a
+  vector computed with Anril's Python snippet — if it fails, Anril changed.
+- Anril's loader only sets the launcher's 💬 icon on first toggle, so
+  `AnrilChat` fills it in after `init()`; it finds the launcher as
+  `document.body.lastElementChild` right after `init()` (panel, then button,
+  are appended synchronously). Revisit if Anril's loader changes.
+- The pass lasts 1 hour. A 401 on open re-fetches once and reopens; a pass
+  that expires mid-conversation shows Anril's "reload the page" message.
+- Known risks (stage 1, accepted): no domain allowlist and no daily spend cap
+  for client widgets in Anril; rate limits are 20 msg/min per person and
+  120/min per IP. A proper anonymous-visitor mode belongs in Anril itself.
+- The chat's API calls go to Anril's backend from the iframe, not from us, so
+  nothing here needs CORS or a CSP change.

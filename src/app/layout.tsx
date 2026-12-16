@@ -3,6 +3,7 @@ import { Lora, Inter } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import AnrilChat from "@/components/AnrilChat";
 import { SITE_URL } from "@/lib/site";
 import { jsonLd, organizationSchema, websiteSchema } from "@/lib/schema";
 import "./globals.css";
@@ -66,6 +67,7 @@ export default function RootLayout({
         {children}
         <SiteFooter />
         <WhatsAppFloat />
+        <AnrilChat />
       </body>
     </html>
   );

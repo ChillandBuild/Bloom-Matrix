@@ -10,13 +10,10 @@ import { WHATSAPP_URL } from "@/lib/site";
 export const FLOAT_AVOID_ATTR = "data-whatsapp-float-avoid";
 
 /**
- * Floating WhatsApp icon pinned to the bottom-right of every page.
- *
- * On phones a full-width button scrolls underneath it, so the icon steps out
- * of the way while any element marked with FLOAT_AVOID_ATTR is on screen. From
- * md up nothing reaches the corner, so it always stays visible there.
+ * True while any element marked with FLOAT_AVOID_ATTR is on screen. Floating
+ * corner buttons (this icon, the chat launcher) use it to step aside on phones.
  */
-export default function WhatsAppFloat() {
+export function useFloatCovering(): boolean {
   const pathname = usePathname();
   const [isCovering, setIsCovering] = useState(false);
 
@@ -38,6 +35,19 @@ export default function WhatsAppFloat() {
       setIsCovering(false);
     };
   }, [pathname]);
+
+  return isCovering;
+}
+
+/**
+ * Floating WhatsApp icon pinned to the bottom-right of every page.
+ *
+ * On phones a full-width button scrolls underneath it, so the icon steps out
+ * of the way while any element marked with FLOAT_AVOID_ATTR is on screen. From
+ * md up nothing reaches the corner, so it always stays visible there.
+ */
+export default function WhatsAppFloat() {
+  const isCovering = useFloatCovering();
 
   return (
     <a
