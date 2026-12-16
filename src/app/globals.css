@@ -82,3 +82,9 @@ body {
     --menu-fit: calc(8% + 33rem);
   }
 }
+
+/* Website chat panel (ChatWidget) entry. */
+@keyframes bm-chat-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}

@@ -1,13 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import { WhatsAppIcon } from "@/components/WhatsAppButton";
+import { FLOAT_AVOID_ATTR, useFloatAvoid } from "@/hooks/useFloatAvoid";
 import { WHATSAPP_URL } from "@/lib/site";
 
-/** Put this attribute on anything the floating icon must never sit on top of
- *  (e.g. the contact form's submit button). */
-export const FLOAT_AVOID_ATTR = "data-whatsapp-float-avoid";
+export { FLOAT_AVOID_ATTR };
 
 /**
  * Floating WhatsApp icon pinned to the bottom-right of every page.
@@ -17,27 +14,7 @@ export const FLOAT_AVOID_ATTR = "data-whatsapp-float-avoid";
  * md up nothing reaches the corner, so it always stays visible there.
  */
 export default function WhatsAppFloat() {
-  const pathname = usePathname();
-  const [isCovering, setIsCovering] = useState(false);
-
-  useEffect(() => {
-    const targets = document.querySelectorAll(`[${FLOAT_AVOID_ATTR}]`);
-    if (targets.length === 0) return;
-
-    const visible = new Set<Element>();
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visible.add(entry.target);
-        else visible.delete(entry.target);
-      }
-      setIsCovering(visible.size > 0);
-    });
-    targets.forEach((target) => observer.observe(target));
-    return () => {
-      observer.disconnect();
-      setIsCovering(false);
-    };
-  }, [pathname]);
+  const isCovering = useFloatAvoid();
 
   return (
     <a
