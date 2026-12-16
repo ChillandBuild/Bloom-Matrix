@@ -106,6 +106,11 @@
   Anril has no daily cap for client keys, so the route brakes per IP
   (8/min, 60/day, in-memory per instance). Pure logic + tests: `src/lib/chat.ts`.
   Float-avoid logic shared via `src/hooks/useFloatAvoid.ts`.
+  Anril side (set up 2026-12-16, in the "Anril AI Tech" account): character
+  "Bloom Matrix Assistant", id `d9da86c2-6623-43ac-8274-80d6ac9b5809`, Live,
+  Strict (hands off to contact/WhatsApp when the files don't cover it),
+  reads collection "Bloom Matrix" = 13 bloommatrix.in pages added as web
+  links. When site copy changes, re-add the changed page there.
 - `src/app/icon.tsx` / `src/app/opengraph-image.tsx` — generated favicon and OG
   card. Both draw the flower unrotated and rotate via CSS: the OG renderer
   ignores SVG group transforms, and it cannot parse variable fonts (hence the
