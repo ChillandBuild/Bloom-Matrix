@@ -174,6 +174,10 @@ export default function AboutPage() {
                 engineering office in Coimbatore, Tamil Nadu. We design, build and run our own AI
                 and software products, and we build custom products for clients.
               </p>
+              <p className="font-inter text-ink/65 leading-relaxed max-w-2xl mt-4">
+                Bloom Matrix (bloommatrix.in) is an independent company. We are not connected to
+                other businesses with similar names in Coimbatore or elsewhere.
+              </p>
             </div>
           </Reveal>
           {OFFICE_PHOTOS.length > 0 && (

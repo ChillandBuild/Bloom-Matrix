@@ -11,9 +11,9 @@ import FAQSection from "@/components/home/FAQSection";
 import CTABand from "@/components/CTABand";
 
 export const metadata: Metadata = {
-  title: { absolute: "Bloom Matrix | AI-First Software & App Development Company" },
+  title: { absolute: "Bloom Matrix | Software & App Development Company in Coimbatore" },
   description:
-    "Bloom Matrix is an AI-first software and app development company. We design, build and run custom software, mobile apps, SaaS platforms and AI assistants.",
+    "Bloom Matrix is an AI-first software and app development company in Coimbatore, India. We design, build and run custom software, mobile apps, SaaS platforms and AI assistants.",
   alternates: { canonical: "/" },
 };
 

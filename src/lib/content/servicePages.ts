@@ -84,13 +84,13 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: "custom-software-development",
     name: "Custom Software Development",
     serviceType: "Custom software development",
-    title: "Custom Software Development Company | Bloom Matrix",
+    title: "Custom Software Development Company in Coimbatore | Bloom Matrix",
     metaDescription:
       "Custom software development company. We design, build and run web software, business portals, internal systems and APIs around your requirements, with AI built in.",
     eyebrow: "Custom software development",
     h1: "Custom software development, built around how your business works.",
     intro:
-      "Bloom Matrix is an AI-first custom software development company. We design, build and run web applications, business portals, internal systems and APIs from your exact requirements, and we stay on as your long-term technology partner after launch.",
+      "Bloom Matrix is an AI-first custom software development company based in Coimbatore, India. We design, build and run web applications, business portals, internal systems and APIs from your exact requirements, and we stay on as your long-term technology partner after launch.",
     definitionQuestion: "What is custom software development?",
     definition:
       "Custom software development means designing and building software for one business's exact processes, data and customers, instead of buying a ready-made product used by many companies. You decide what it does, and it changes when your business changes. In the UK it is usually called bespoke software development.",
@@ -157,13 +157,13 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: "mobile-app-development",
     name: "Mobile App Development",
     serviceType: "Mobile app development",
-    title: "Mobile App Development Company | Bloom Matrix",
+    title: "Mobile App Development Company in Coimbatore | Bloom Matrix",
     metaDescription:
       "Mobile app development company. We design, build and run Android, iOS and web apps, including marketplace apps with payments, and keep them running after launch.",
     eyebrow: "Mobile app development",
     h1: "Mobile app development, from first idea to launch and beyond.",
     intro:
-      "Bloom Matrix is an AI-first mobile app development company. We design, build and run Android, iOS and web apps from your requirements, and we keep them working after launch as your long-term technology partner.",
+      "Bloom Matrix is an AI-first mobile app development company based in Coimbatore, India. We design, build and run Android, iOS and web apps from your requirements, and we keep them working after launch as your long-term technology partner.",
     definitionQuestion: "What does a mobile app development company do?",
     definition:
       "A mobile app development company designs, builds, tests and launches apps for Android and iOS phones, usually together with the web admin panel and the server software behind them. A good one also stays on after launch, because an app needs hosting, security updates and improvements for as long as people use it.",
@@ -229,13 +229,13 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: "ai-development",
     name: "AI Development",
     serviceType: "AI development",
-    title: "AI Development Company: AI Assistants & Agents | Bloom Matrix",
+    title: "AI Development Company in Coimbatore: AI Assistants & Agents",
     metaDescription:
       "AI development company. We build AI assistants, AI agents and voice AI that answer customers on WhatsApp, Instagram and your website, and qualify leads.",
     eyebrow: "AI development",
     h1: "AI assistants and agents that solve real business problems.",
     intro:
-      "Bloom Matrix is an AI-first technology company. We build AI assistants, AI agents, voice AI and knowledge systems that plug into how your business already works, and we scope every AI project around a measurable business outcome.",
+      "Bloom Matrix is an AI-first technology company based in Coimbatore, India. We build AI assistants, AI agents, voice AI and knowledge systems that plug into how your business already works, and we scope every AI project around a measurable business outcome.",
     definitionQuestion: "What is an AI assistant for business?",
     definition:
       "An AI assistant for business is software that understands a customer's question in plain language and answers it using your own information, on channels such as WhatsApp, Instagram and your website, at any hour. An AI agent goes one step further: it also takes actions, such as qualifying a lead, booking a slot or updating a CRM record.",
@@ -301,13 +301,13 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: "saas-development",
     name: "SaaS Development",
     serviceType: "SaaS development",
-    title: "SaaS Development Company | Bloom Matrix",
+    title: "SaaS Development Company in Coimbatore | Bloom Matrix",
     metaDescription:
       "SaaS development company that runs its own SaaS product. We build multi-tenant SaaS platforms with logins, billing and dashboards, ready to grow.",
     eyebrow: "SaaS development",
     h1: "SaaS product development, by a team that runs its own SaaS.",
     intro:
-      "Bloom Matrix is an AI-first SaaS development company. We design, build and run multi-tenant SaaS platforms with logins, billing and dashboards, built to grow from the first few customers to many without a rewrite.",
+      "Bloom Matrix is an AI-first SaaS development company based in Coimbatore, India. We design, build and run multi-tenant SaaS platforms with logins, billing and dashboards, built to grow from the first few customers to many without a rewrite.",
     definitionQuestion: "What is a SaaS development company?",
     definition:
       "A SaaS development company builds software that customers subscribe to and use over the internet, instead of installing it. The core of the work is multi-tenant architecture: one platform that serves many customer accounts at once, keeps each customer's data separate, and handles sign-up, billing and roles for all of them.",

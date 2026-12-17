@@ -13,24 +13,24 @@ import { SERVICE_PAGES } from "@/lib/content/servicePages";
  * Insight posts take their dates from the content file automatically.
  */
 const PAGES: { path: string; lastModified: string; priority: number }[] = [
-  { path: "", lastModified: "2026-11-26", priority: 1 },
+  { path: "", lastModified: "2026-12-04", priority: 1 },
   { path: "/services", lastModified: "2026-11-26", priority: 0.9 },
   { path: "/products", lastModified: "2026-11-26", priority: 0.8 },
   { path: "/products/anril", lastModified: "2026-11-12", priority: 0.8 },
-  { path: "/about", lastModified: "2026-11-26", priority: 0.7 },
+  { path: "/about", lastModified: "2026-12-01", priority: 0.7 },
   { path: "/contact", lastModified: "2026-11-26", priority: 0.7 },
   { path: "/india", lastModified: "2026-11-26", priority: 0.9 },
   { path: "/uae", lastModified: "2026-11-26", priority: 0.8 },
   { path: "/uk", lastModified: "2026-11-26", priority: 0.8 },
   { path: "/malaysia", lastModified: "2026-11-26", priority: 0.8 },
   { path: "/singapore", lastModified: "2026-11-26", priority: 0.8 },
-  { path: "/insights", lastModified: "2026-11-26", priority: 0.6 },
+  { path: "/insights", lastModified: "2026-12-01", priority: 0.6 },
   { path: "/privacy", lastModified: "2026-11-04", priority: 0.3 },
   { path: "/terms", lastModified: "2026-11-04", priority: 0.3 },
 ];
 
 /** Bump when the copy in src/lib/content/servicePages.ts changes. */
-const SERVICE_PAGES_UPDATED = "2026-11-26";
+const SERVICE_PAGES_UPDATED = "2026-12-04";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = PAGES.map((page) => ({

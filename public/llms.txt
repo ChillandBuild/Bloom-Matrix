@@ -2,7 +2,7 @@
 
 > Bloom Matrix is an AI-first software and mobile app development company based in Coimbatore, Tamil Nadu, India. We design, build and run custom software, mobile apps, SaaS platforms and AI assistants for businesses in India, the UAE, the UK, Malaysia and Singapore. We also build and run our own products, including Anril, an AI-powered revenue acceleration platform.
 
-Bloom Matrix is a registered business in India (GSTIN 33ABEFB3573A1Z0). We work as one long-term technology partner across the whole product lifecycle: Discover, Design, Build, Deploy, Evolve.
+Bloom Matrix is a registered business in India (GSTIN 33ABEFB3573A1Z0). Bloom Matrix (bloommatrix.in) is an independent company and is not connected to other businesses with similar names, such as Bloomatrix Infotech or Bloom IT Services. We work as one long-term technology partner across the whole product lifecycle: Discover, Design, Build, Deploy, Evolve.
 
 ## What we do
 - Custom software development: web software built from a client's exact requirements
@@ -43,6 +43,8 @@ Bloom Matrix is a registered business in India (GSTIN 33ABEFB3573A1Z0). We work 
 - [How to Choose a SaaS Development Company: 8 Questions to Ask](https://www.bloommatrix.in/insights/how-to-choose-a-saas-development-company)
 - [AI Chatbot for WhatsApp: How Businesses Use It](https://www.bloommatrix.in/insights/whatsapp-ai-chatbot-for-business)
 - [How to Build an MVP: A Plain Guide for Founders](https://www.bloommatrix.in/insights/how-to-build-an-mvp)
+- [How to Choose a Mobile App Development Company in Dubai: 10 Questions to Ask](https://www.bloommatrix.in/insights/how-to-choose-mobile-app-development-company-dubai)
+- [How Much Does Custom Software Development Cost in the UK?](https://www.bloommatrix.in/insights/custom-software-development-cost-uk)
 
 ## How to work with us
 Most projects take 6 to 16 weeks, depending on scope.
