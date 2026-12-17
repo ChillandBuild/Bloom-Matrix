@@ -67,8 +67,9 @@ export default function RootLayout({
         {children}
         <SiteFooter />
         <WhatsAppFloat />
-        {/* Shown only once Anril is configured (see src/app/api/chat/route.ts). */}
-        {process.env.ANRIL_COMPANION_KEY && process.env.ANRIL_COMPANION_ID ? <ChatWidget /> : null}
+        {/* AI answers once Anril is configured (see src/app/api/chat/route.ts);
+            until then questions are handed to the team on WhatsApp/email. */}
+        <ChatWidget live={Boolean(process.env.ANRIL_COMPANION_KEY && process.env.ANRIL_COMPANION_ID)} />
       </body>
     </html>
   );

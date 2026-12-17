@@ -5,7 +5,7 @@ import Link from "next/link";
 import LogoMark from "@/components/brand/LogoMark";
 import { useFloatAvoid } from "@/hooks/useFloatAvoid";
 import { MAX_MESSAGE_CHARS, linkify, type ChatReply } from "@/lib/chat";
-import { ANRIL_WEBSITE_URL, WHATSAPP_URL } from "@/lib/site";
+import { ANRIL_WEBSITE_URL, CONTACT_EMAIL, PHONE_E164, WHATSAPP_URL } from "@/lib/site";
 
 /**
  * Website chat assistant. Sits above the WhatsApp float; on phones the panel
@@ -13,6 +13,10 @@ import { ANRIL_WEBSITE_URL, WHATSAPP_URL } from "@/lib/site";
  * Bloom Matrix documents). The chat survives page changes and reloads in this
  * tab (sessionStorage); the visitor id lives in localStorage so Anril's memory
  * of the visitor carries over to later visits.
+ *
+ * Until Anril is configured (`live` false) the widget runs in team mode: no
+ * call to /api/chat; each question is handed to the team on WhatsApp or email,
+ * prefilled with what the visitor typed.
  */
 
 interface Message {
@@ -22,17 +26,32 @@ interface Message {
   chips?: string[];
   contact?: boolean;
   error?: boolean;
+  /** Team mode: the visitor's question, prefilled into the WhatsApp/email links. */
+  question?: string;
 }
 
 const MESSAGES_KEY = "bm-chat-messages-v1";
 const VISITOR_KEY = "bm-chat-visitor";
 const STARTERS = ["What services do you offer?", "How does a project with you start?", "What is Anril?"];
-const WELCOME: Message = {
+const WELCOME_LIVE: Message = {
   id: "welcome",
   role: "assistant",
   text: "Hi! I'm the Bloom Matrix assistant. Ask me anything about our services, how we work, or Anril.",
   chips: STARTERS,
 };
+const WELCOME_TEAM: Message = {
+  id: "welcome",
+  role: "assistant",
+  text: "Hi! Ask us anything about our services, how we work, or Anril, and we'll pass your question straight to the Bloom Matrix team.",
+  chips: STARTERS,
+};
+const TEAM_REPLY =
+  "Thanks for your question! Send it to our team on WhatsApp or by email, and they'll answer you directly. Your message is already filled in.";
+
+const whatsappWith = (question: string) =>
+  `https://wa.me/${PHONE_E164.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi Bloom Matrix, ${question}`)}`;
+const emailWith = (question: string) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Question from bloommatrix.in")}&body=${encodeURIComponent(question)}`;
 
 const newId = () => Math.random().toString(36).slice(2, 10);
 
@@ -49,14 +68,14 @@ function visitorId(): string {
   return id;
 }
 
-function loadMessages(): Message[] {
+function loadMessages(key: string, welcome: Message): Message[] {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(MESSAGES_KEY) ?? "null");
+    const saved = JSON.parse(sessionStorage.getItem(key) ?? "null");
     if (Array.isArray(saved) && saved.length > 0) return saved as Message[];
   } catch {
     /* ignore a corrupt entry */
   }
-  return [WELCOME];
+  return [welcome];
 }
 
 function RichText({ text }: { text: string }) {
@@ -97,7 +116,10 @@ function ChatIcon() {
   );
 }
 
-export default function ChatWidget() {
+export default function ChatWidget({ live }: { live: boolean }) {
+  const WELCOME = live ? WELCOME_LIVE : WELCOME_TEAM;
+  // Separate keys so a team-mode chat is not replayed once AI answers go live.
+  const storageKey = live ? MESSAGES_KEY : `${MESSAGES_KEY}-team`;
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[] | null>(null);
   const [input, setInput] = useState("");
@@ -109,7 +131,7 @@ export default function ChatWidget() {
   const listRef = useRef<HTMLDivElement>(null);
 
   const openChat = () => {
-    setMessages((current) => current ?? loadMessages());
+    setMessages((current) => current ?? loadMessages(storageKey, WELCOME));
     setOpen(true);
   };
 
@@ -120,8 +142,8 @@ export default function ChatWidget() {
 
   // Keep the chat across page changes and reloads in this tab.
   useEffect(() => {
-    if (messages) sessionStorage.setItem(MESSAGES_KEY, JSON.stringify(messages.slice(-60)));
-  }, [messages]);
+    if (messages) sessionStorage.setItem(storageKey, JSON.stringify(messages.slice(-60)));
+  }, [messages, storageKey]);
 
   // Newest message in view.
   useEffect(() => {
@@ -151,6 +173,17 @@ export default function ChatWidget() {
     ]);
 
     let reply: Message[];
+    if (!live) {
+      // Team mode: a short pause so the hand-off reads as a reply, not a glitch.
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      setMessages((current) => [
+        ...(current ?? []),
+        { id: newId(), role: "assistant", text: TEAM_REPLY, contact: true, question: text },
+      ]);
+      setSending(false);
+      inputRef.current?.focus();
+      return;
+    }
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
@@ -223,7 +256,7 @@ export default function ChatWidget() {
               <p className="font-bm-serif text-[17px] leading-tight">Bloom Matrix Assistant</p>
               <p className="text-[12px] text-cream/60 flex items-center gap-1.5">
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C5A059]" aria-hidden="true" />
-                Ask about our work
+                {live ? "Ask about our work" : "Answered by our team"}
               </p>
             </div>
             <button
@@ -265,7 +298,26 @@ export default function ChatWidget() {
                   <RichText text={m.text} />
                 </div>
 
-                {m.contact && (
+                {m.contact && m.question && (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <a
+                      href={whatsappWith(m.question)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[13px] font-medium bg-ink text-cream px-3.5 py-2 rounded-full hover:brightness-110"
+                    >
+                      Send on WhatsApp
+                    </a>
+                    <a
+                      href={emailWith(m.question)}
+                      className="text-[13px] font-medium border border-ink/15 text-ink px-3.5 py-2 rounded-full hover:bg-white"
+                    >
+                      Email us
+                    </a>
+                  </div>
+                )}
+
+                {m.contact && !m.question && (
                   <div className="mt-2 flex flex-wrap gap-2">
                     <Link
                       href="/contact"
@@ -363,15 +415,21 @@ export default function ChatWidget() {
               </button>
             </div>
             <p className="mt-2 text-center text-[11px] text-ink/45">
-              AI answers can be wrong.{" "}
-              <a
-                href={ANRIL_WEBSITE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-2 hover:text-ink/70"
-              >
-                Powered by Anril
-              </a>
+              {live ? (
+                <>
+                  AI answers can be wrong.{" "}
+                  <a
+                    href={ANRIL_WEBSITE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 hover:text-ink/70"
+                  >
+                    Powered by Anril
+                  </a>
+                </>
+              ) : (
+                "Your question goes to the Bloom Matrix team."
+              )}
             </p>
           </form>
         </div>

@@ -100,8 +100,12 @@
   Anril character (Agents → Characters) linked to the Bloom Matrix document
   collection. Env: `ANRIL_COMPANION_KEY` (acs_live_…, server only — never
   NEXT_PUBLIC), `ANRIL_COMPANION_ID`, optional `ANRIL_API_BASE` (default
-  https://api.anrilaitech.com). `layout.tsx` renders the widget only when
-  both are set. Chose server-to-server over Anril's iframe widget so no
+  https://api.anrilaitech.com). The widget always renders; `layout.tsx`
+  passes `live` = both env vars set. Without them (2026-12-17: Bloom Matrix
+  tenant not yet created in Anril Agents) it runs in team mode: no
+  /api/chat call, each question gets a "Send on WhatsApp" / "Email us"
+  hand-off prefilled with the visitor's text. Adding the env vars + redeploy
+  switches it to AI answers with no code change. Chose server-to-server over Anril's iframe widget so no
   signed pass ever reaches the browser (nothing to copy onto other sites).
   Anril has no daily cap for client keys, so the route brakes per IP
   (8/min, 60/day, in-memory per instance). Pure logic + tests: `src/lib/chat.ts`.
