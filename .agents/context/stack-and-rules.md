@@ -110,6 +110,14 @@
   Anril has no daily cap for client keys, so the route brakes per IP
   (8/min, 60/day, in-memory per instance). Pure logic + tests: `src/lib/chat.ts`.
   Float-avoid logic shared via `src/hooks/useFloatAvoid.ts`.
+  Panel behaviour (2026-12-18): auto-opens 3 s after landing, once per tab
+  (sessionStorage `bm-chat-auto-opened`, also set by a manual open so a
+  closed panel never pops back), without taking focus. Resizable by
+  dragging its top/left edges or top-left corner (anchored bottom-right),
+  340×440 to 720×900, capped to the viewport; size kept in localStorage
+  `bm-chat-size-v1`, double-click the corner to reset. Both are desktop
+  only (≥768px): on phones the panel is full screen, so an auto-open would
+  cover the whole page.
   Anril side (2026-12-18): the site now uses the dedicated **Bloom Matrix
   tenant** in Anril (not the earlier test character
   `d9da86c2-…` in the "Anril AI Tech" account). Its character is id
