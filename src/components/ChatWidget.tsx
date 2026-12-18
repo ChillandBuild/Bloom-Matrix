@@ -32,11 +32,13 @@ interface Message {
 
 const MESSAGES_KEY = "bm-chat-messages-v1";
 const VISITOR_KEY = "bm-chat-visitor";
-/** Set once the panel has opened this tab, so the auto-open never fires again after a close. */
-const AUTO_OPEN_KEY = "bm-chat-auto-opened";
-const AUTO_OPEN_DELAY_MS = 3000;
-/** Desktop-only: on phones the panel is full screen, so it neither auto-opens nor resizes. */
-const DESKTOP_QUERY = "(min-width: 768px)";
+/**
+ * Set once the "Ask us anything" pop-up has shown (or the chat was opened) in
+ * this tab, so the pop-up appears at most once per tab.
+ */
+const TEASER_KEY = "bm-chat-teaser-shown";
+const TEASER_DELAY_MS = 3000;
+/** Resizing is desktop-only: on phones the panel is full screen. */
 const SIZE_KEY = "bm-chat-size-v1";
 const MIN_SIZE = { w: 340, h: 440 };
 const MAX_SIZE = { w: 720, h: 900 };
@@ -167,35 +169,33 @@ export default function ChatWidget({ live }: { live: boolean }) {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  /** True while the panel opened on its own: don't pull focus away from the page. */
-  const autoOpenedRef = useRef(false);
+  const [teaser, setTeaser] = useState(false);
 
-  const openChat = useCallback(
-    (auto = false) => {
-      sessionStorage.setItem(AUTO_OPEN_KEY, "1");
-      autoOpenedRef.current = auto;
-      setMessages((current) => current ?? loadMessages(storageKey, WELCOME));
-      setSize((current) => current ?? loadSize());
-      setOpen(true);
-    },
-    [storageKey, WELCOME]
-  );
+  const openChat = () => {
+    sessionStorage.setItem(TEASER_KEY, "1");
+    setTeaser(false);
+    setMessages((current) => current ?? loadMessages(storageKey, WELCOME));
+    setSize((current) => current ?? loadSize());
+    setOpen(true);
+  };
 
-  // Open by itself 3 seconds after the visitor lands, once per tab, on desktop.
+  // 3 seconds after the visitor lands, a small "Ask us anything" pop-up appears
+  // beside the launcher (once per tab). The chat itself only opens on a click.
   useEffect(() => {
-    if (!window.matchMedia(DESKTOP_QUERY).matches) return;
-    if (sessionStorage.getItem(AUTO_OPEN_KEY)) return;
+    if (sessionStorage.getItem(TEASER_KEY)) return;
     // Counted from when the page started loading (performance.now()), not from
     // when React finished hydrating, so it lands at 3 s even on a slow load.
     const timer = window.setTimeout(
       () => {
-        // The visitor may have opened (and closed) it themselves meanwhile.
-        if (!sessionStorage.getItem(AUTO_OPEN_KEY)) openChat(true);
+        // The visitor may have opened the chat themselves meanwhile.
+        if (sessionStorage.getItem(TEASER_KEY)) return;
+        sessionStorage.setItem(TEASER_KEY, "1");
+        setTeaser(true);
       },
-      Math.max(0, AUTO_OPEN_DELAY_MS - performance.now())
+      Math.max(0, TEASER_DELAY_MS - performance.now())
     );
     return () => window.clearTimeout(timer);
-  }, [openChat]);
+  }, []);
 
   /** Remember the panel size for later visits; null resets to the default. */
   const commitSize = (next: Size | null) => {
@@ -271,8 +271,7 @@ export default function ChatWidget({ live }: { live: boolean }) {
 
   useEffect(() => {
     if (!open) return;
-    if (!autoOpenedRef.current) inputRef.current?.focus();
-    autoOpenedRef.current = false;
+    inputRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeChat();
     };
@@ -346,11 +345,41 @@ export default function ChatWidget({ live }: { live: boolean }) {
 
   return (
     <>
+      {!open && teaser && (
+        <div
+          className={`fixed bottom-[6.25rem] right-[5.5rem] z-50 flex items-center motion-safe:animate-[bm-teaser-in_260ms_ease-out] transition-opacity duration-200 ${
+            isCovering ? "max-md:opacity-0 max-md:pointer-events-none" : ""
+          }`}
+        >
+          <button
+            type="button"
+            onClick={openChat}
+            className="bm-liquid-glass flex items-center gap-2.5 rounded-full pl-4 pr-9 py-2.5 text-[14px] font-medium text-ink hover:scale-[1.03] active:scale-[0.98] transition-transform duration-200"
+          >
+            <span
+              className="inline-block w-2 h-2 rounded-full bg-oxblood motion-safe:animate-[bm-dot-pulse_2.4s_ease-in-out_infinite]"
+              aria-hidden="true"
+            />
+            Ask us anything
+          </button>
+          <button
+            type="button"
+            onClick={() => setTeaser(false)}
+            aria-label="Dismiss"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-ink/45 hover:text-ink hover:bg-ink/[0.06]"
+          >
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+      )}
+
       {!open && (
         <button
           ref={launcherRef}
           type="button"
-          onClick={() => openChat()}
+          onClick={openChat}
           aria-label="Chat with the Bloom Matrix assistant"
           title="Ask us anything"
           className={`fixed bottom-[5.75rem] right-5 z-50 w-14 h-14 rounded-full bg-ink text-cream flex items-center justify-center shadow-[0_6px_20px_rgba(20,20,20,0.25)] ring-1 ring-[#C5A059]/40 hover:scale-105 transition-[transform,opacity] duration-200 ${
