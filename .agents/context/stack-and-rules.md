@@ -110,11 +110,17 @@
   Anril has no daily cap for client keys, so the route brakes per IP
   (8/min, 60/day, in-memory per instance). Pure logic + tests: `src/lib/chat.ts`.
   Float-avoid logic shared via `src/hooks/useFloatAvoid.ts`.
-  Anril side (set up 2026-12-16, in the "Anril AI Tech" account): character
-  "Bloom Matrix Assistant", id `d9da86c2-6623-43ac-8274-80d6ac9b5809`, Live,
-  Strict (hands off to contact/WhatsApp when the files don't cover it),
-  reads collection "Bloom Matrix" = 13 bloommatrix.in pages added as web
-  links. When site copy changes, re-add the changed page there.
+  Anril side (2026-12-18): the site now uses the dedicated **Bloom Matrix
+  tenant** in Anril (not the earlier test character
+  `d9da86c2-…` in the "Anril AI Tech" account). Its character is id
+  `539debb0-95c1-4d8a-896c-9838097737c4` (created as an empty draft "New
+  character"; the manager fills in persona, links the uploaded documents
+  under Knowledge, and sets it **Live**: drafts only answer in the
+  Playground). Vercel project `bloom-matrix` has `ANRIL_COMPANION_ID` set
+  (Production); `ANRIL_COMPANION_KEY` must come from that tenant's Agents →
+  API Keys, added as a Secret by a person, then redeploy. If the manager
+  makes a different character instead, update `ANRIL_COMPANION_ID` to its
+  id (shown in the character page URL) and redeploy.
 - `src/app/icon.tsx` / `src/app/opengraph-image.tsx` — generated favicon and OG
   card. Both draw the flower unrotated and rotate via CSS: the OG renderer
   ignores SVG group transforms, and it cannot parse variable fonts (hence the
